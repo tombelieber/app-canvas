@@ -1,5 +1,11 @@
 # Agent Canvas
 
+## 0.16.2
+
+- Show how many screens are on the canvas when page, search or expansion
+  filters narrow the full catalog.
+- Keep the packaged Playwright version aligned with the release browser checks.
+
 ## 0.16.1
 
 - Align the official English demo, screen catalog, checked flows and embedded

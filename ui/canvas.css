@@ -32,6 +32,7 @@ kbd {font:11px inherit;opacity:.65;border:1px solid currentColor;border-radius:3
 .scope-toolbar {display:flex;flex-direction:column;gap:8px;padding:0 8px 14px;border-bottom:1px solid #dce0e5;flex:none}
 .scope-toolbar label {display:flex;flex-direction:column;align-items:stretch;gap:4px;font-size:11px;min-width:0;width:100%}
 .scope-selects {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.scope-summary {margin:0;font-size:11px;line-height:1.35;color:#4d626e;font-variant-numeric:tabular-nums}
 .scope-toolbar select {width:100%;min-width:0}
 .scope-toolbar input {width:100%;min-width:0}
 .scope-toolbar input,.scope-toolbar select,.journey-panel select,.layers-foot select {border:1px solid #d9dde3;border-radius:6px;background:#fff;padding:8px;min-height:36px;font-size:13px}

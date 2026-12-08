@@ -222,7 +222,7 @@ function Canvas() {
           analytics={analytics} brand={<div className="workspace-identity"><a className="workspace-brand" href="./">{project.title}</a><span className={`sync-status ${manifest.status === "ready" ? "ready" : ""}`}><i />{manifest.status === "ready" ? t("{0} screens · {1}", rendered, project.reviewOnly ? t("Review snapshot") : project.static ? t("Demo build") : t("Synced")) : manifest.status === "error" ? t("Load failed") : t("Loading {0} / {1}", rendered, catalog.length)}</span></div>} />
       </header>
       {preferences.panels.left && <><button className="drawer-backdrop" aria-label={t("Close navigation")} onClick={() => setDrawer(false)} /><PageNavigator pages={pages} catalog={catalog} page={page} query={query} selectPage={selectPage} selectedId={selectedId} goTo={goTo} lines={lines} setLines={setLines} links={project.links} close={() => { setDrawer(false); preferences.toggle("left"); }}>
-        <ScopeToolbar pages={pages} page={page} setPage={selectPage} query={query} search={search} depth={depth} setDepth={setDepth} />
+        <ScopeToolbar pages={pages} page={page} setPage={selectPage} query={query} search={search} depth={depth} setDepth={setDepth} shown={visible.length} total={catalog.length} />
       </PageNavigator></>}
       <main className="canvas-area">
         <div className="flow-stage" ref={stage}>

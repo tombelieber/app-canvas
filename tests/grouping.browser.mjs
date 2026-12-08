@@ -44,9 +44,22 @@ try {
       await page.goto(after.address); await ready();
       assert.equal(await page.getByLabel('Expansion depth').inputValue(), '1');
       assert.equal(await page.locator('.react-flow__node-screen:visible').count(), 20, '260 states start as 20 page/feature representatives');
+      const scope = page.locator('.scope-summary');
+      assert.deepEqual(await scope.allTextContents(), ['Showing 20 of 260 screens']);
+      await page.getByLabel('Page scope').selectOption('page-0'); await ready();
+      assert.deepEqual(await scope.allTextContents(), ['Showing 5 of 260 screens']);
+      await page.getByLabel('Search screens').fill('case-259'); await ready();
+      assert.deepEqual(await scope.allTextContents(), ['Showing 1 of 260 screens']);
+      await page.getByLabel('Search screens').fill('no-such-screen'); await ready();
+      assert.deepEqual(await scope.allTextContents(), ['Showing 0 of 260 screens']);
+      await page.getByLabel('Search screens').fill(''); await ready();
       await page.getByLabel('Expansion depth').selectOption('all'); await ready();
-      assert.equal(await page.locator('.react-flow__node-screen').count(), 260);
+      assert.equal(await page.locator('.react-flow__node-screen:visible').count(), 260);
+      assert.deepEqual(await scope.allTextContents(), []);
       await page.getByLabel('Expansion depth').selectOption('1'); await ready();
+      await page.getByLabel('Language', { exact: true }).selectOption('zh-TW');
+      assert.deepEqual(await scope.allTextContents(), ['顯示 20／260 個畫面']);
+      await page.locator('.language-picker').selectOption('en');
       async function select(id) { await page.getByLabel('Search screens').fill(id); await page.locator(`button[title="${id}"]`).click(); await ready(); }
       await select(ids[0]); await page.locator('.operate-app').click(); await ready();
       const original = page.frameLocator(`iframe[data-screen="${ids[0]}"]`);

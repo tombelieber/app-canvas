@@ -30,12 +30,13 @@ export function WorkspaceDock({ reviewOnly = false, analytics, preferences, menu
   </div>;
 }
 
-export function ScopeToolbar({ pages, page, setPage, query, search, depth, setDepth }) {
+export function ScopeToolbar({ pages, page, setPage, query, search, depth, setDepth, shown, total }) {
   const { t } = useI18n();
   return <div className="scope-toolbar">
     <input aria-label={t("Search screens")} placeholder={t("Search pages and states…")} value={query} onChange={e => search(e.target.value)} />
     <div className="scope-selects"><select aria-label={t("Page scope")} value={page} onChange={e => setPage(e.target.value)}><option value="all">{t("All pages")}</option>{pages.map(p => <option key={p.id} value={p.id}>{p.title}{p.route ? ` · ${p.route}` : ""}</option>)}</select>
     <select aria-label={t("Expansion depth")} value={depth} onChange={e => setDepth(e.target.value)}><option value="0">{t("Pages")}</option><option value="1">{t("Pages + features")}</option><option value="all">{t("All states")}</option></select></div>
+    {shown < total && <p className="scope-summary" role="status">{t("Showing {0} of {1} screens", shown, total)}</p>}
   </div>;
 }
 
