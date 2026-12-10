@@ -5,6 +5,7 @@ import { ReactFlow, Background, Controls, MiniMap, MarkerType, ViewportPortal, u
 import { ScreenNode, GroupNode, PreviewContext } from "../ScreenNode.jsx";
 import { OverviewPlane } from "../OverviewPlane.jsx";
 import { layoutScreens } from "../layout.js";
+import { cameraFor, overviewBounds } from "../navigation.js";
 import { visiblePreviews } from "../preview-pool.js";
 import { overviewContent } from "../../lib/import/render.mjs";
 import { findLayer } from "../../lib/import/patches.mjs";
@@ -101,7 +102,13 @@ export function ImportCanvas({ project: initial }) {
       setHistory([...history.slice(0, cursor), { type: "setImage", screenId: selected, layerId: layer, value: result.assetId }]); setCursor(cursor + 1); loadedRevision.current = result.revision; setNotice("Unsaved changes");
     } catch (error) { if (error.message.includes("conflict")) setConflicted(true); setNotice(error.message); } finally { busy.current = false; setSaving(false); }
   };
-  const fit = useCallback(() => camera.fitView({ padding: .12, duration: 200, maxZoom: 1, includeHiddenNodes: true }), [camera]);
+  const nodesRef = useRef(nodes); nodesRef.current = nodes;
+  const fit = useCallback(() => {
+    const items = nodesRef.current.filter(n => n.type === "screen");
+    const box = areaRef.current?.getBoundingClientRect();
+    if (!items.length || !box?.width || !box?.height) return;
+    camera.setViewport(cameraFor(overviewBounds(items), box, { padding: 36, maxZoom: 1, minZoom: .02 }), { duration: 200 });
+  }, [camera]);
   useEffect(() => { if (camera.viewportInitialized && nodes.length) { const item = nodes.find(n => n.id === selected); if (item && mode !== "browse") camera.fitBounds({ x: item.position.x - 20, y: item.position.y - 50, width: 430, height: editorHeight + 100 }, { duration: 180, padding: .08 }); else fit(); } }, [selected, mode, view, page, query, screens.length, editorHeight, camera.viewportInitialized]);
   useEffect(() => { const observer = new ResizeObserver(entries => setArea({ width: entries[0].contentRect.width, height: entries[0].contentRect.height })); if (areaRef.current) observer.observe(areaRef.current); return () => observer.disconnect(); }, []);
   useEffect(() => {
