@@ -1,3 +1,4 @@
+import { artifactPath } from "./browser-artifacts.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium, webkit } from "./locale-browser.mjs";
@@ -9,12 +10,13 @@ const site = await serveStatic(process.env.APP_CANVAS_STATIC_DIR || ".artifacts/
 const origin = new URL(site.url).origin;
 const { locales, facts } = await loadContent();
 const results = [];
-await mkdir(".artifacts/launch", { recursive: true });
+await mkdir(artifactPath('launch'), { recursive: true });
 try {
   for (const [engine, browserType] of [["chromium", chromium], ["webkit", webkit]]) {
     const browser = await browserType.launch();
     try {
       const page = await browser.newPage();
+      await page.addInitScript(() => localStorage.setItem("app-canvas:telemetry", "false"));
       for (const locale of languages) for (const kind of ["product", "start", "release"]) {
         await page.setViewportSize({ width: 390, height: 844 });
         const response = await page.goto(`${origin}${pagePath(locale, kind)}`);
@@ -54,11 +56,11 @@ try {
         assert.equal(new URL(page.url()).pathname, pagePath("zh-TW", "start"));
         assert.equal(await page.locator(".steps>li").count(), 5);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-        await page.screenshot({ path: `.artifacts/launch/${engine}-${width}.png`, fullPage: true });
+        await page.screenshot({ path: artifactPath('launch', `${engine}-${width}.png`), fullPage: true });
         results.push({ engine, width, languageSwitch: "preserves quickstart", status: "pass" });
       }
     } finally { await browser.close(); }
   }
-  await writeFile(".artifacts/launch/browser-results.json", JSON.stringify(results, null, 2));
+  await writeFile(artifactPath('launch', "browser-results.json"), JSON.stringify(results, null, 2));
   console.log(`${results.length} launch page/layout/language checks passed`);
 } finally { await site.close(); }

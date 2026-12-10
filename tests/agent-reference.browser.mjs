@@ -1,3 +1,4 @@
+import { artifactPath } from "./browser-artifacts.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
@@ -75,8 +76,8 @@ try {
   await frame.locator("#save").click();
   assert.equal(await frame.locator("#save").getAttribute("data-clicks"), "1", "normal interaction remains available after canceling point mode");
   assert.equal(await frame.locator("#save").getAttribute("data-capture-clicks"), "1", "application window capture listeners work during normal interaction");
-  await mkdir(".artifacts/agent-reference", { recursive: true });
-  await page.screenshot({ path: ".artifacts/agent-reference/desktop.png" });
+  await mkdir(artifactPath('agent-reference'), { recursive: true });
+  await page.screenshot({ path: artifactPath('agent-reference', "desktop.png") });
   await page.getByLabel("Search screens").fill("settings");
   await page.locator('[title="settings"]').click();
   assert.equal(await page.getByLabel("What should change?", { exact: true }).inputValue(), "", "another screen must not inherit the previous target's change request");
@@ -95,7 +96,7 @@ try {
   await denied.setViewportSize({ width: 390, height: 844 });
   assert.ok(await denied.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await denied.getByLabel("Agent change request", { exact: true }).scrollIntoViewIfNeeded();
-  await denied.screenshot({ path: ".artifacts/agent-reference/phone.png" });
+  await denied.screenshot({ path: artifactPath('agent-reference', "phone.png") });
   const touchContext = await browser.newContext({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true });
   await touchContext.addInitScript(() => {
     window.__referenceEvents = [];

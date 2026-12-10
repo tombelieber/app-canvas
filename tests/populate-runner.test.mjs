@@ -4,6 +4,7 @@ import { mkdtemp, readFile, writeFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { setTimeout as delay } from 'node:timers/promises';
 import { runPopulation, populationFingerprint } from '../lib/populate.mjs';
 
 async function fixture(t) {
@@ -11,6 +12,15 @@ async function fixture(t) {
   t.after(() => rm(root, { recursive: true, force: true }));
   const task = (id, options = {}) => ({ id, kind: 'prepare', fingerprint: populationFingerprint({ id }), resources: [], artifacts: [id + '.txt'], command: [process.execPath, '-e', `require('fs').appendFileSync('${id}.txt', 'x')`], ...options });
   return { root, task };
+}
+
+async function waitForMarker(root, name) {
+  const signal = AbortSignal.timeout(2000);
+  for (;;) {
+    try { await readFile(join(root, name)); return; }
+    catch (error) { if (error.code !== 'ENOENT') throw error; }
+    await delay(10, undefined, { signal });
+  }
 }
 
 test('completed commands resume without rerunning; artifact drift invalidates dependencies', async t => {
@@ -56,19 +66,10 @@ test('cross-run project ownership covers final UI verification as well as comman
 
 test('resource leases prevent different project actors competing for one device', async t => {
   const a = await fixture(t), b = await fixture(t), resource = 'device-' + randomUUID();
-  let started;
-  const ready = new Promise(done => started = done);
-  const actor = "const fs=require('fs');const watcher=fs.watch('.',(_,name)=>{if(name==='release'&&fs.existsSync('release')){watcher.close();fs.writeFileSync('one.txt','done')}});fs.writeFileSync('started','')";
-  const first = runPopulation({ root: a.root, tasks: [a.task('one', { kind: 'capture', resources: [resource], command: [process.execPath, '-e', actor] })], onEvent: event => { if (event.status === 'running') started(); } });
-  await ready;
-  // Running is emitted before lease acquisition. Wait on the actual actor's
-  // filesystem event, rather than assuming an arbitrary sleep is sufficient.
-  const { watch } = await import('node:fs');
-  await new Promise(async (done, fail) => {
-    const watcher = watch(a.root, (_, name) => { if (name === 'started') { watcher.close(); done(); } });
-    try { await readFile(join(a.root, 'started')); watcher.close(); done(); } catch (error) { if (error.code !== 'ENOENT') { watcher.close(); fail(error); } }
-  });
+  const actor = "const fs=require('fs');fs.writeFileSync('started','');const interval=setInterval(()=>{if(fs.existsSync('release')){clearInterval(interval);fs.writeFileSync('one.txt','done')}},10)";
+  const first = runPopulation({ root: a.root, tasks: [a.task('one', { kind: 'capture', resources: [resource], command: [process.execPath, '-e', actor] })] });
   try {
+    await waitForMarker(a.root, 'started');
     const second = await runPopulation({ root: b.root, tasks: [b.task('two', { kind: 'capture', resources: [resource] })] });
     assert.equal(second.tasks[0].status, 'blocked'); assert.match(second.tasks[0].error, /another active owner/);
   } finally {
@@ -102,14 +103,13 @@ test('invalid dependencies, missing artifacts and paths outside the project fail
 
 test('cancelled actor descendants are killed before their device lease is released', { skip: process.platform === 'win32', timeout: 5000 }, async t => {
   const { root, task } = await fixture(t), controller = new AbortController();
-  const { watch } = await import('node:fs');
   const grandchild = "process.on('SIGTERM',()=>{});require('fs').writeFileSync('actor-ready','');setTimeout(()=>require('fs').writeFileSync('orphan.txt','still acting'),200);setInterval(()=>{},1000)";
   const command = [process.execPath, '-e', `require('child_process').spawn(process.execPath,['-e',${JSON.stringify(grandchild)}],{stdio:'inherit'});setInterval(()=>{},1000)`];
-  const watcher = watch(root, (_, name) => { if (name === 'actor-ready') controller.abort(); });
-  try {
-    const result = await runPopulation({ root, tasks: [task('actor', { kind: 'capture', resources: ['actor-' + randomUUID()], command })], signal: controller.signal });
-    assert.equal(result.tasks[0].status, 'blocked');
-    await new Promise(done => setTimeout(done, 300));
-    await assert.rejects(() => readFile(join(root, 'orphan.txt')), error => error.code === 'ENOENT');
-  } finally { watcher.close(); }
+  const execution = runPopulation({ root, tasks: [task('actor', { kind: 'capture', resources: ['actor-' + randomUUID()], command })], signal: controller.signal });
+  let result;
+  try { await waitForMarker(root, 'actor-ready'); }
+  finally { controller.abort(); result = await execution; }
+  assert.equal(result.tasks[0].status, 'blocked');
+  await delay(300);
+  await assert.rejects(() => readFile(join(root, 'orphan.txt')), error => error.code === 'ENOENT');
 });

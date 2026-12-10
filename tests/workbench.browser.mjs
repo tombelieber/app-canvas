@@ -1,3 +1,4 @@
+import { artifactPath } from "./browser-artifacts.mjs";
 import assert from "node:assert/strict";
 import { chromium, webkit } from "./locale-browser.mjs";
 import { mkdir } from "node:fs/promises";
@@ -127,7 +128,7 @@ try {
   await page.locator('.journey-panel[data-status="complete"]').waitFor();
   assert.ok(await page.locator("iframe[data-screen]").count() <= 4, "playback shares the touch live-frame budget");
   assert.deepEqual(errors, []);
-  await mkdir(".artifacts/tablet", { recursive: true });
-  await page.screenshot({ path: `.artifacts/tablet/${engine}.png` });
+  await mkdir(artifactPath('tablet'), { recursive: true });
+  await page.screenshot({ path: artifactPath('tablet', `${engine}.png`) });
   console.log(`PASS ${engine}: bounded previews, page/depth filters, touch modes, in-memory drafts, cross-page camera, panels/persistence, portrait/landscape/split view and flow playback.`);
 } finally { await browser.close(); await app.close(); }

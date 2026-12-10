@@ -1,3 +1,4 @@
+import { artifactPath } from "./browser-artifacts.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium, webkit } from "./locale-browser.mjs";
@@ -88,9 +89,9 @@ try {
       const clearGroups = await page.addStyleTag({ content: '.board-group{background:transparent!important}' });
       const withoutGroups = await capture();
       if (!painted.pixels.equals(withoutGroups.pixels)) {
-        await mkdir(".artifacts/shared-preview", { recursive: true });
-        await writeFile(`.artifacts/shared-preview/${engine.name()}-before.png`, painted.image);
-        await writeFile(`.artifacts/shared-preview/${engine.name()}-after.png`, withoutGroups.image);
+        await mkdir(artifactPath('shared-preview'), { recursive: true });
+        await writeFile(artifactPath('shared-preview', `${engine.name()}-before.png`), painted.image);
+        await writeFile(artifactPath('shared-preview', `${engine.name()}-after.png`), withoutGroups.image);
       }
       assert.ok(painted.pixels.equals(withoutGroups.pixels), `${engine.name()}: group backgrounds must paint behind the source UI without tinting it`);
       await clearGroups.evaluate(el => el.remove());

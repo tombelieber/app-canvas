@@ -1,4 +1,3 @@
-import assert from "node:assert/strict";
 import { chromium } from "./locale-browser.mjs";
 import { startCanvas } from "../lib/server.mjs";
 import { verifyJourneys } from "../lib/verify.mjs";

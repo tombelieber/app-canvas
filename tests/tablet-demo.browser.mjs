@@ -1,3 +1,4 @@
+import { artifactPath } from "./browser-artifacts.mjs";
 import assert from "node:assert/strict";
 import { webkit } from "./locale-browser.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -46,8 +47,8 @@ try {
   await page.frameLocator('iframe[data-overview]').locator('[data-preview][data-ready="true"]').nth(sharedCount - 1).waitFor({ state: "attached" });
   assert.ok(page.frames().length - 1 <= 5, "full demo overview uses one shared renderer plus native top-layer previews");
   await page.waitForFunction(() => [...document.querySelectorAll('iframe[data-preview]')].every(el => el.dataset.ready === "true"));
-  await mkdir(".artifacts/tablet", { recursive: true });
-  await page.screenshot({ path: ".artifacts/tablet/landscape-overview.png" });
+  await mkdir(artifactPath('tablet'), { recursive: true });
+  await page.screenshot({ path: artifactPath('tablet', "landscape-overview.png") });
   for (let i = 0; i < 6; i++) {
     await page.getByLabel("頁面範圍").selectOption("all");
     await page.getByLabel("展開深度").selectOption("all");
@@ -63,8 +64,8 @@ try {
   }
   await page.getByRole("button", { name: "畫面總覽", exact: true }).tap();
   await page.getByLabel("頁面範圍").selectOption("capture"); await ready();
-  await mkdir(".artifacts/tablet", { recursive: true });
-  await page.screenshot({ path: ".artifacts/tablet/stoolsense-pages.png" });
+  await mkdir(artifactPath('tablet'), { recursive: true });
+  await page.screenshot({ path: artifactPath('tablet', "stoolsense-pages.png") });
   await page.getByRole("button", { name: "開啟流程控制", exact: true }).tap();
   const details = await page.locator(".details-panel").boundingBox();
   assert.ok(details.x > initialStage.x && details.y <= 52, "playback opens a docked right sidebar on landscape iPad");
@@ -109,7 +110,7 @@ try {
   assert.equal(reloads, 1 + plannedViewportReloads, "view/scope/playback must never add unplanned host reloads");
   assert.deepEqual(errors, []); assert.deepEqual(remote, []);
   const proof = { engine: "WebKit", headed: process.env.APP_CANVAS_HEADED === "1", viewport: "iPad emulation, portrait/landscape", physicalDevice: false, cases: 77, played: playbackEntries, playbackElapsedMs, playbackTimeout, liveLimit: 4, hostNavigations: reloads, plannedViewportReloads, errors, remote };
-  await writeFile(".artifacts/tablet/demo-proof.json", JSON.stringify(proof, null, 2));
-  await page.screenshot({ path: ".artifacts/tablet/stoolsense-playback.png" });
+  await writeFile(artifactPath('tablet', "demo-proof.json"), JSON.stringify(proof, null, 2));
+  await page.screenshot({ path: artifactPath('tablet', "stoolsense-playback.png") });
   console.log("PASS:", JSON.stringify(proof));
 } finally { await browser.close(); await app.close(); }

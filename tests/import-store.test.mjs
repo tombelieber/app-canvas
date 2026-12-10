@@ -52,10 +52,14 @@ test("a full desktop landscape persists up to 512 screens and rejects overflow b
   await store.capture(captureFixture());
   const seeded = JSON.parse(await readFile(join(path, "project.json")));
   const first = seeded.screens[0];
+  const documents = [];
   for (let i = 1; i < 511; i++) {
     const capture = captureFixture(`doc-${i}`); capture.document.root.children[0].children[0].text = `Screen ${i}`;
-    await writeFile(join(path, "documents", `doc-${i}.json`), JSON.stringify(capture.document));
+    documents.push([join(path, "documents", `doc-${i}.json`), JSON.stringify(capture.document)]);
     seeded.screens.push({ ...first, id: `screen-${i}`, documentId: `doc-${i}`, fingerprint: `fixture-${i}` });
+  }
+  for (let i = 0; i < documents.length; i += 16) {
+    await Promise.all(documents.slice(i, i + 16).map(([path, content]) => writeFile(path, content)));
   }
   await writeFile(join(path, "project.json"), JSON.stringify(seeded));
   const last = captureFixture("doc-511"); last.document.root.children[0].children[0].text = "Screen 511";

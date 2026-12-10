@@ -1,34 +1,33 @@
 # Agent Canvas maintenance
 
 This repository owns the canvas runtime, CLI, canonical `skills/agent-canvas`
-contract, references, install channels and releases. Change them here together.
-Other repositories may link to Agent Canvas; do not maintain another canonical
-copy or require another repository to publish an Agent Canvas release.
+contract, references, install channels and releases. Keep them in sync here.
+App-specific inventories, fixtures, adapters and captures belong in the target
+application. Preserve complete population and the native-runtime contracts.
 
-Preserve the complete-population and native-runtime contracts when maintaining
-the skill. App-specific inventories, fixtures, adapters and captures belong in
-the target application, not in this package.
+## Local development
 
-## Checks
+Use Node 26 from `.nvmrc` and install with `npm ci`. The package supports Node 22+
+for consumers. `npm run prepare` registers the local Git hooks.
 
-Use `npm run check` and `npm test` for local code/metadata changes. Installation
-or packaging changes also require `npm run test:onboarding`,
-`npm run check:privacy`, and strict validation of both Claude manifests:
-
-```sh
-claude plugin validate .claude-plugin/plugin.json --strict
-claude plugin validate .claude-plugin/marketplace.json --strict
-```
-
-The main-branch Pages workflow contains the required viewer regression gates.
-Keep that hosted synthetic demo working; new release automation must not
-replace its checks with an install-only smoke.
+- `npm run check:fast` runs Biome, syntax, architecture and metadata checks.
+  `npm run check` also runs every unit test. `npm run test:fast` skips only the
+  real lock-heartbeat suite.
+- `npm run verify:affected` runs the fast gate and affected unit tests. Use
+  `--with-browser` for the listed follow-up checks or `--all` for full coverage.
+- `npm run test:shards` runs the local viewer and packaged onboarding gates.
+  Install Playwright Chromium and WebKit and run `npm ci --prefix services/cloud`
+  before full browser qualification.
+- `npm run worktree:new` creates isolated checkouts with offline-first installs.
+  `npm run dev:demo` starts the demo on an ephemeral port and logs to
+  `.artifacts/dev/`.
+- After changing locales or telemetry validation, run `npm run sync:cloud-contract`
+  to sync the isolated Worker from the package's canonical sources.
 
 ## Releases
 
-Follow [docs/releasing.md](docs/releasing.md). Keep `package.json`, lockfile,
-plugin version and documented install pins in sync. Qualify the exact clean
-candidate through the packed CLI and skill paths before promotion. A version
-tag triggers this repository's release workflow; no Tomstack release or skill
-sync is part of that process. Do not claim shipping until public assets,
-independent installation and the hosted build have been verified.
+Follow [docs/releasing.md](docs/releasing.md). Keep package, lockfile, plugin
+version and install pins in sync. Qualify the exact clean commit with
+`npm run ship:check`. Use `npm run ship:site` and `npm run ship:release` for local
+promotion. Keep the full hosted demo regression gates and verify the public
+assets, independent installations and hosted commit before reporting shipment.

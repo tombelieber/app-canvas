@@ -2,7 +2,7 @@ process.env.APP_CANVAS_TELEMETRY = "0";
 import assert from "node:assert/strict";
 import { mkdtemp, cp, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -11,11 +11,15 @@ const root = await mkdtemp(join(tmpdir(), "app-canvas-onboarding-"));
 let app;
 let browser;
 try {
-  const packs = JSON.parse((await exec("npm", ["pack", "--json", "--pack-destination", root])).stdout);
-  const pack = Array.isArray(packs) ? packs[0] : packs["@tombelieber/agent-canvas"];
+  let archive = process.env.APP_CANVAS_TEST_TARBALL;
+  if (!archive) {
+    const packs = JSON.parse((await exec("npm", ["pack", "--json", "--pack-destination", root])).stdout);
+    const pack = Array.isArray(packs) ? packs[0] : packs["@tombelieber/agent-canvas"];
+    archive = join(root, pack.filename);
+  }
   const project = join(root, "project");
   await cp("examples/react-vite", project, { recursive: true });
-  await exec("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", "--save-dev", join(root, pack.filename)], { cwd: project, maxBuffer: 1024 * 1024 });
+  await exec("npm", ["install", "--ignore-scripts", "--prefer-offline", "--no-audit", "--no-fund", "--save-dev", resolve(archive)], { cwd: project, maxBuffer: 1024 * 1024 });
   const installed = join(project, "node_modules/@tombelieber/agent-canvas");
   const { startCanvas } = await import(pathToFileURL(join(installed, "lib/server.mjs")));
   const { loadProject } = await import(pathToFileURL(join(installed, "lib/config.mjs")));

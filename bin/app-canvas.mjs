@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import { mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
-import { startCanvas, packageRoot } from "../lib/server.mjs";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, relative, resolve } from "node:path";
@@ -156,6 +155,7 @@ try {
   let population, uiProof;
   const uiComplete = values['ui-complete'] || positionals[0] === 'populate';
   if (positionals[0] === 'populate') {
+    const { startCanvas } = await import('../lib/server.mjs');
     const { loadProject } = await import('../lib/config.mjs');
     const { populateProject } = await import('../lib/population-cli.mjs');
     const controller = new AbortController();
@@ -182,6 +182,7 @@ try {
     if (await realpath(completeProject.sourceCoverageReport.sourceRoot) !== await realpath(resolve(values["source-root"] || "."))) throw Error("Source discovery root does not match the requested application repository; use --source-root for the original repository");
     if (typeof completeProject.verify !== "function") throw Error("Complete validation requires a project verify hook with source-linked runtime evidence");
   }
+  const { startCanvas, packageRoot } = await import("../lib/server.mjs");
   app ||= await startCanvas({
     telemetry,
     config: completeProject,

@@ -1,10 +1,12 @@
+import { artifactPath } from "./browser-artifacts.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { serveStatic } from "./serve-static.mjs";
 import { verifyJourneys } from "../lib/verify.mjs";
 
-const app = await serveStatic(process.env.APP_CANVAS_STATIC_DIR || ".artifacts/site");
+const hosted = process.env.APP_CANVAS_HOSTED_DEMO_URL;
+const app = hosted ? { url: hosted, close: async () => {} } : await serveStatic(process.env.APP_CANVAS_STATIC_DIR || ".artifacts/site");
 const hasHan = text => /\p{Script=Han}/u.test(text);
 const json = async path => {
   const response = await fetch(new URL(path, app.url));
@@ -119,7 +121,7 @@ try {
   assert.match(prompt, /capture-home/); assert.match(prompt, /client\/capture\.js/); assert.match(prompt, /#manual/);
   assert.equal(hasHan(prompt), false, "English source reference is English too");
   assert.deepEqual(errors, []);
-  await mkdir(".artifacts/locale", { recursive: true });
-  await writeFile(".artifacts/locale/browser-proof.json", JSON.stringify({ build, cases, journeys, downloads, chineseOriginal: true, redirectsPreserveAttribution: true, englishReferenceCopied: true }, null, 2));
+  await mkdir(artifactPath('locale'), { recursive: true });
+  await writeFile(artifactPath('locale', "browser-proof.json"), JSON.stringify({ build, cases, journeys, downloads, chineseOriginal: true, redirectsPreserveAttribution: true, englishReferenceCopied: true }, null, 2));
   console.log("PASS English published demo: 77 real source cases, 121 actual journeys, save/edit/delete/import/export downloads, clipboard reference, original Chinese route and bounded locale redirects.");
 } finally { await browser?.close(); await app.close(); }

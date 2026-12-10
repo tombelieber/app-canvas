@@ -1,70 +1,62 @@
 # Release Agent Canvas
 
-The canonical runtime, CLI, skill, references, marketplace and release workflow
-all live in this repository. Skill changes ship with the same version as the
-CLI. No Tomstack checkout, copied skill or paired release is required.
+Release the runtime, CLI, skill, references and marketplace together from this
+repository. The local release harness qualifies the exact clean commit.
 
 ## Prepare and qualify
 
 1. Update `package.json`, `package-lock.json`, `.claude-plugin/plugin.json`,
-   the install pins in `README.md`, `AGENT_GUIDE.md` and
-   `skills/agent-canvas/SKILL.md`, and the current `CHANGELOG.md` entry together.
-   Run `npm run docs:generate` to refresh all localized install pins. See
-   [product localization](localization.md) for the shared launch content contract.
-2. Run `npm run check`, `npm test`, `npm run test:onboarding`,
-   `npm run check:privacy`, and strict Claude validation of
-   `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
-   Select additional viewer checks for the change's impact.
-3. Commit the candidate. In a clean checkout of that exact commit, install
-   dependencies with `npm ci`, then run `npm run release:pack`. Install the
-   resulting package in a fresh prefix and run its public CLI. Exercise a
-   representative canvas and install the skill for both harnesses in disposable
-   homes. Also exercise a managed upgrade from the currently published package;
-   preserve locally edited and unmanaged skills. Validate the standalone Claude
-   marketplace installation in an isolated Claude configuration.
-4. Recheck the promotable base, push the qualified commit to `main`, and wait
-   for the required Pages workflow to pass. Verify the hosted `build.json`
-   records the same commit and exercise the hosted canvas.
+   the pins in `README.md`, `AGENT_GUIDE.md` and `skills/agent-canvas/SKILL.md`,
+   and the matching `CHANGELOG.md` entry. Run `npm run docs:generate` to refresh
+   all localized pins. See [product localization](localization.md).
+2. In a clean candidate checkout, use Node 26 and run `npm ci`,
+   `npm ci --prefix services/cloud` and `npx playwright install chromium webkit`.
+   On Linux, install Xvfb for the rendered WebKit tablet gate.
+3. Run `npm run ship:check`. It runs `check:fast`, every unit test, privacy
+   checks, both strict Claude manifest validations, SHA-256 verification of a
+   fresh tarball, and the full local browser shards. The onboarding shard
+   exercises the exact packed CLI and both harness skills in disposable homes.
+   Qualification also installs the currently published package and upgrades to
+   the candidate, checks preservation of edited and unmanaged skills in the unit
+   suite, and verifies the standalone Claude marketplace.
+4. Recheck the promotable base and land the exact candidate on canonical
+   `main`. Requalify if the commit changes. Create the new `v<package version>`
+   tag on that commit before publishing the GitHub release. Published tags stay
+   immutable.
 
 ## Publish and verify
 
-Push a `v<package version>` tag pointing to the qualified commit. The
-`release.yml` workflow independently checks the tag/version, metadata, unit
-tests, packaged onboarding and publication hygiene, then creates the GitHub
-Release with its `.tgz` and `SHA256SUMS`. It takes notes from the matching
-changelog entry. Do not move an existing published tag.
+- Run `npm run ship:site` for the Cloudflare product site. It builds
+  `.artifacts/product`, checks exported assets for privacy and deploys with
+  `wrangler pages deploy .artifacts/product --project-name agent-canvas-app --branch main --commit-hash <qualified-commit>`.
+  The destination must be fresh. Use `--product-dir <path>` to retain an older
+  build. Wrangler needs access to the existing Pages project.
+- Run `npm run ship:release` after the same commit is live. It verifies the
+  remote tag and hosted viewer, takes release notes from the matching changelog
+  entry, uploads the tarball and `SHA256SUMS`, and verifies the anonymously
+  downloaded assets, both installation sources, both skills and the standalone
+  Claude marketplace. The command needs GitHub release permissions.
+- Run `npm run ship` to do both in one qualification. Each command accepts
+  `-- --dry-run` to print its plan. Receipts and artifacts are retained under
+  `.artifacts/local-ship/`. If public verification fails, use them to check
+  which mutation landed and resume verification of that exact revision and
+  digest before attempting any further publication.
 
-Download the public release assets and verify the checksum. Without relying on
-the maintainer checkout or GitHub credentials, install the public package and
-tagged GitHub source, run the CLI and install both skills. Check the independent
-Claude marketplace resolves this release's skill and references. Record exact
-candidate, checksums and terminal results in ignored local release artifacts.
-A release job or successful boot alone is not shipping proof.
+On npm 12, GitHub-source install may require `--allow-git=root` for the direct
+requested repository. Scope the option to that install command. A checksummed
+`.tgz` install needs no Git admission.
 
-On npm 12, a GitHub-source install may require `--allow-git=root` for the direct
-requested repository. Scope that option to the install command; do not change
-global policy or allow transitive Git dependencies. The checksummed `.tgz`
-installation does not need Git admission.
+## Hosted product and demo
 
-## Free Cloudflare product site
+The product site at https://agent-canvas-app.pages.dev/ serves the landing
+page at `/`, the complete synthetic demo at `/demo/`, localized guides under
+`/about/`, search files, a real 404, and `build.json` identifying the deploy.
+The local browser shards retain the synthetic viewer regression gates formerly
+run on GitHub Pages. Existing GitHub Pages links remain a legacy snapshot.
 
-The canonical product site is https://agent-canvas-app.pages.dev/. GitHub Pages
-continues to host the synthetic canvas and run its full viewer regression gates;
-its marketing documents canonicalize to the product site.
-
-Run `npm run build:product` in a fresh candidate checkout. The output has the
-landing at `/`, the complete synthetic demo at `/demo/`, localized guides under
-`/about/`, search files, a real 404 page and `build.json` identifying the commit.
-The export requires a new output directory; choose another with
-`AGENT_CANVAS_PRODUCT_DIR` when retaining an older build for comparison.
-
-Deploy the qualified output with `wrangler pages deploy .artifacts/product
---project-name agent-canvas-app --branch main --commit-hash <qualified-commit>`.
-Use the existing authenticated Cloudflare account; do not buy a domain. Read
-back the actual deployment, then verify the production alias, commit/version,
-404 status, canonical/redirect behavior, assets and the full demo/reference task.
-
-When the event contract changes, qualify and deploy the compatible collector
-first, then publish browser assets. Verify an explicitly marked internal canary
-from its source event UUID through collector ingestion to PostHog; do not count
-that canary as external activation. Never publish collector secrets in assets.
+Shipping requires production alias, commit/version, 404, canonical and redirect
+checks plus the hosted demo's cases, journeys, downloads and reference-copy
+proof. When the event contract changes, qualify and deploy a compatible
+collector first. Trace an explicitly marked internal canary UUID through
+collector ingestion to PostHog and exclude it from external activation.
+Keep collector secrets out of published assets.

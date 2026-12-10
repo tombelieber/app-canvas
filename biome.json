@@ -1,0 +1,116 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "bin/**/*.js",
+      "bin/**/*.mjs",
+      "bin/**/*.jsx",
+      "bin/**/*.mts",
+      "bin/**/*.ts",
+      "lib/**/*.js",
+      "lib/**/*.mjs",
+      "lib/**/*.jsx",
+      "lib/**/*.mts",
+      "lib/**/*.ts",
+      "ui/**/*.js",
+      "ui/**/*.mjs",
+      "ui/**/*.jsx",
+      "ui/**/*.mts",
+      "ui/**/*.ts",
+      "scripts/**/*.js",
+      "scripts/**/*.mjs",
+      "scripts/**/*.jsx",
+      "scripts/**/*.mts",
+      "scripts/**/*.ts",
+      "launch/**/*.js",
+      "launch/**/*.mjs",
+      "launch/**/*.jsx",
+      "launch/**/*.mts",
+      "launch/**/*.ts",
+      "services/**/*.js",
+      "services/**/*.mjs",
+      "services/**/*.jsx",
+      "services/**/*.mts",
+      "services/**/*.ts",
+      "tools/**/*.js",
+      "tools/**/*.mjs",
+      "tools/**/*.jsx",
+      "tools/**/*.mts",
+      "tools/**/*.ts",
+      "tests/**/*.js",
+      "tests/**/*.mjs",
+      "tests/**/*.jsx",
+      "tests/**/*.mts",
+      "tests/**/*.ts",
+      "!**/.artifacts",
+      "!**/examples",
+      "!**/node_modules"
+    ]
+  },
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "none",
+      "correctness": {
+        "noConstAssign": "error",
+        "noConstructorReturn": "error",
+        "noInvalidBuiltinInstantiation": "error",
+        "noInvalidConstructorSuper": "error",
+        "noNonoctalDecimalEscape": "error",
+        "noPrecisionLoss": "error",
+        "noSelfAssign": "error",
+        "noSetterReturn": "error",
+        "noSwitchDeclarations": "error",
+        "noUnreachable": "error",
+        "noUnreachableSuper": "error",
+        "noUnsafeFinally": "error",
+        "noUnsafeOptionalChaining": "error",
+        "noUnusedImports": "error",
+        "noUnusedLabels": "error",
+        "useIsNan": "error",
+        "useValidForDirection": "error",
+        "useYield": "error"
+      },
+      "suspicious": {
+        "noAsyncPromiseExecutor": "error",
+        "noCatchAssign": "error",
+        "noClassAssign": "error",
+        "noCompareNegZero": "error",
+        "noDebugger": "error",
+        "noDuplicateCase": "error",
+        "noDuplicateClassMembers": "error",
+        "noDuplicateObjectKeys": "error",
+        "noDuplicateParameters": "error",
+        "noFallthroughSwitchClause": "error",
+        "noFunctionAssign": "error",
+        "noGlobalAssign": "error",
+        "noImportAssign": "error",
+        "noMisleadingCharacterClass": "error",
+        "noPrototypeBuiltins": "error",
+        "noRedeclare": "error",
+        "noShadowRestrictedNames": "error",
+        "noSparseArray": "error",
+        "noUnsafeNegation": "error",
+        "noWith": "error",
+        "useGetterReturn": "error"
+      },
+      "security": {
+        "noGlobalEval": "error"
+      }
+    }
+  },
+  "javascript": {
+    "jsxRuntime": "reactClassic"
+  }
+}

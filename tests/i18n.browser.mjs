@@ -1,3 +1,4 @@
+import { artifactPath } from "./browser-artifacts.mjs";
 import assert from 'node:assert/strict';
 import { mkdir,readFile } from 'node:fs/promises';
 import { chromium,webkit } from 'playwright';
@@ -46,7 +47,7 @@ try{
    assert.equal(await page.locator('.demo-caption').innerText(),'✓ デモ完了');
    await page.getByRole('button',{name:'デモを終了',exact:true}).click();
    for(const width of [1024,736,390,320]){await page.setViewportSize({width,height:820});await page.locator('.language-picker:visible').waitFor();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`${name} ${width}px overflow`);}
-   assert.deepEqual(errors,[]);await mkdir('.artifacts/launch',{recursive:true});await page.screenshot({path:`.artifacts/launch/viewer-${name}.png`});
+   assert.deepEqual(errors,[]);await mkdir(artifactPath('launch'),{recursive:true});await page.screenshot({path:artifactPath('launch', `viewer-${name}.png`)});
    console.log(`PASS ${name}: English default, all 11 locales, persistence, draft/frame/camera preservation, live playback switch, 320–1180px.`);
   }finally{await browser.close();}
  }

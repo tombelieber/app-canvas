@@ -1,3 +1,4 @@
+import { artifactPath } from "./browser-artifacts.mjs";
 import assert from "node:assert/strict";
 import { webkit } from "./locale-browser.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -78,7 +79,7 @@ try {
   assert.deepEqual(proof.errors, []);
   assert.equal(proof.overviewNavigations, 1, "the shared browsing context survives all zoom cycles");
   assert.equal(proof.documentRequests, sharedCount, "each source DOM is loaded once, not recreated on every zoom");
-  await mkdir(".artifacts/zoom", { recursive: true });
-  await writeFile(".artifacts/zoom/proof.json", JSON.stringify({ ...proof, navigations }, null, 2));
+  await mkdir(artifactPath('zoom'), { recursive: true });
+  await writeFile(artifactPath('zoom', "proof.json"), JSON.stringify({ ...proof, navigations }, null, 2));
   console.log("PASS:", JSON.stringify({ ...proof, navigations }));
 } finally { await browser.close(); await app.close(); }

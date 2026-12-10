@@ -39,7 +39,7 @@
     "AGENT_GUIDE.md"
   ],
   "scripts": {
-    "check": "node scripts/check.mjs",
+    "check": "npm run check:fast && npm test",
     "docs:generate": "node scripts/build-launch.mjs --readmes-only",
     "check:locales": "node scripts/build-launch.mjs --check",
     "test:launch": "node tests/launch.browser.mjs",
@@ -81,7 +81,23 @@
     "test:review": "node tests/review.browser.mjs",
     "build:product": "node scripts/build-product.mjs",
     "test:reference": "node tests/agent-reference.browser.mjs && node tests/agent-reference-import.browser.mjs && node tests/agent-reference-flow.browser.mjs",
-    "test:demo-locales": "node tests/stoolsense-locale.browser.mjs"
+    "test:demo-locales": "node tests/stoolsense-locale.browser.mjs",
+    "prepare": "node tools/setup-hooks.mts",
+    "check:fast": "biome check && node scripts/check.mjs",
+    "verify:affected": "node tools/verify-affected.mts",
+    "test:dx": "node tests/dx-improvements.browser.mjs",
+    "test:fast": "node tools/run-unit-tests.mts",
+    "test:shards": "node tools/run-browser-shards.mts",
+    "test:action-focus": "node tests/action-focus.browser.mjs",
+    "test:overview-quality": "node tests/overview-quality.browser.mjs",
+    "test:native-atlas": "APP_CANVAS_TEST_NATIVE_ATLAS=1 node tests/demo-controls.browser.mjs",
+    "worktree:new": "node tools/worktree-new.mts",
+    "dev:demo": "node tools/dev-harness.mts",
+    "ship:check": "node scripts/local-ship.mts check",
+    "ship:site": "node scripts/local-ship.mts site",
+    "ship:release": "node scripts/local-ship.mts release",
+    "ship": "node scripts/local-ship.mts all",
+    "sync:cloud-contract": "node tools/sync-cloud-contract.mts"
   },
   "engines": {
     "node": ">=22"
@@ -97,5 +113,8 @@
     "react-dom": "^19.3.1",
     "typescript": "5.9.3"
   },
-  "homepage": "https://agent-canvas-app.pages.dev/"
+  "homepage": "https://agent-canvas-app.pages.dev/",
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10"
+  }
 }

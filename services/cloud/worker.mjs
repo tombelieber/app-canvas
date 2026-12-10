@@ -1,4 +1,4 @@
-import { languages } from "../../lib/locales.mjs";
+import { languages } from "./locales.mjs";
 const publicOrigins = new Set(["https://tombelieber.github.io", "https://tomtang3.ai", "https://agent-canvas-app.pages.dev"]);
 const json = (body, status = 200, origin) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", ...(origin ? { "Access-Control-Allow-Origin": origin, "Vary": "Origin" } : {}) } });
 const hash = async text => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -48,7 +48,7 @@ export async function handle(request, env, ctx = { waitUntil() {} }) {
   } catch { return json({ error: "unavailable" }, 503, allowed ? origin : undefined); }
 }
 async function capture(input, env, origin) {
-  const { sanitizeEvent } = await import("../../lib/telemetry-contract.mjs");
+  const { sanitizeEvent } = await import("./telemetry-contract.mjs");
   const event = sanitizeEvent(input); if (!event) return json({ error: "invalid" }, 400, origin);
   if (!env.POSTHOG_TOKEN) return json({ error: "unavailable" }, 503, origin);
   const budget = await env.DB.prepare("INSERT INTO event_budget (day, events) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET events = events + 1 WHERE events < 5000 RETURNING events").bind(new Date().toISOString().slice(0, 10)).first();
