@@ -101,7 +101,7 @@ export function ImportCanvas({ project: initial }) {
       setHistory([...history.slice(0, cursor), { type: "setImage", screenId: selected, layerId: layer, value: result.assetId }]); setCursor(cursor + 1); loadedRevision.current = result.revision; setNotice("Unsaved changes");
     } catch (error) { if (error.message.includes("conflict")) setConflicted(true); setNotice(error.message); } finally { busy.current = false; setSaving(false); }
   };
-  const fit = useCallback(() => camera.fitView({ padding: .12, duration: 200, maxZoom: 1 }), [camera]);
+  const fit = useCallback(() => camera.fitView({ padding: .12, duration: 200, maxZoom: 1, includeHiddenNodes: true }), [camera]);
   useEffect(() => { if (camera.viewportInitialized && nodes.length) { const item = nodes.find(n => n.id === selected); if (item && mode !== "browse") camera.fitBounds({ x: item.position.x - 20, y: item.position.y - 50, width: 430, height: editorHeight + 100 }, { duration: 180, padding: .08 }); else fit(); } }, [selected, mode, view, page, query, screens.length, editorHeight, camera.viewportInitialized]);
   useEffect(() => { const observer = new ResizeObserver(entries => setArea({ width: entries[0].contentRect.width, height: entries[0].contentRect.height })); if (areaRef.current) observer.observe(areaRef.current); return () => observer.disconnect(); }, []);
   useEffect(() => {
