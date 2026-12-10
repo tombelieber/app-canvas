@@ -1,4 +1,43 @@
-# Agent Canvas
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logo-light.svg">
+    <img alt="Agent Canvas" src="./docs/assets/logo-dark.svg" width="420">
+  </picture>
+</p>
+
+<h3 align="center">Build with agents. Shape it live.</h3>
+<p align="center">See every real screen, state, and flow on one live canvas &mdash; point to UI and hand exact changes back to Claude Code or Codex.</p>
+
+<p align="center">
+  <a href="https://agent-canvas-app.pages.dev/demo/?lang=en"><strong>Live Demo</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#give-this-to-your-coding-agent"><strong>Agent 1-Liner</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#try-the-included-application"><strong>Quickstart</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#import-a-website-desktop-v1"><strong>URL Import</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#related-oss"><strong>Compare</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tombelieber/app-canvas/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/tombelieber/app-canvas?style=flat-square&color=0F6B75&logo=github&logoColor=white&label=Stars"></a>
+  <a href="./package.json"><img alt="CLI v0.17.0" src="https://img.shields.io/badge/CLI-v0.17.0-14B8A6?style=flat-square&logo=nodedotjs&logoColor=white"></a>
+  <a href="./package.json"><img alt="Node 22+" src="https://img.shields.io/badge/Node.js-22%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white"></a>
+  <a href="https://agent-canvas-app.pages.dev/demo/?lang=en"><img alt="77 States, 44 Flows" src="https://img.shields.io/badge/Live%20Demo-77%20States%20%C2%B7%2044%20Flows-0F6B75?style=flat-square"></a>
+  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-E3B341?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://agent-canvas-app.pages.dev/demo/?lang=en"><img alt="Play Interactive Demo" src="https://img.shields.io/badge/Play%20Live%20Demo-0F6B75?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="https://agent-canvas-app.pages.dev/"><img alt="Product Site" src="https://img.shields.io/badge/Product%20Site-1E293B?style=for-the-badge&logo=bookstack&logoColor=white"></a>
+  <a href="https://x.com/Tangwingho"><img alt="Follow @Tangwingho on X" src="https://img.shields.io/badge/X%20%40Tangwingho-000000?style=for-the-badge&logo=x&logoColor=white"></a>
+  <a href="https://www.threads.com/@tomtang3.ai"><img alt="Follow @tomtang3.ai on Threads" src="https://img.shields.io/badge/Threads%20%40tomtang3.ai-101010?style=for-the-badge&logo=threads&logoColor=white"></a>
+</p>
+
+<p align="center">
+  &#11088; <em>Star this repo if you are tired of reviewing AI-built UI one localhost tab at a time.</em>
+</p>
 
 <!-- launch:begin -->
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md)
@@ -8,7 +47,7 @@
 CLI **v0.17.0** · Demo **77 states · 44 flows · 121 playable entries**, including standalone cases. Viewer: English by default + 10 languages. Example app: English and 繁體中文.
 <!-- launch:end -->
 
-**Build with agents. Shape it live.**
+---
 
 See your real app on one canvas. Try screens and flows, point to an element, and copy a precise change request to Claude Code or Codex. Selected screens render live HTML/CSS/JS. Press Interact to use them in place; follow a flow to pan and zoom to its destination.
 
@@ -393,4 +432,4 @@ npm run check:privacy
 npm run pack:check
 ```
 
-MIT. See [third-party notices](THIRD_PARTY_NOTICES.md) and [example provenance](examples/stoolsense/provenance.json).
+[MIT](./LICENSE) &mdash; Built by Tom Tang ([X `@Tangwingho`](https://x.com/Tangwingho) &middot; [Threads `@tomtang3.ai`](https://www.threads.com/@tomtang3.ai) &middot; [GitHub `@tombelieber`](https://github.com/tombelieber)). See [third-party notices](THIRD_PARTY_NOTICES.md) and [example provenance](examples/stoolsense/provenance.json).

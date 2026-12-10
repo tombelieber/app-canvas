@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="112" viewBox="0 0 520 112" fill="none">
+  <title>Agent Canvas</title>
+  <rect x="8" y="16" width="80" height="80" rx="20" fill="#0F6B75"/>
+  <rect x="20" y="28" width="24" height="32" rx="5" fill="#F8FAFC"/>
+  <rect x="52" y="28" width="24" height="22" rx="5" stroke="#99F6E4" stroke-width="3"/>
+  <rect x="52" y="58" width="24" height="26" rx="5" fill="#5EEAD4"/>
+  <path d="M44 44H52M32 60V71H52" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="108" y="68" fill="#F8FAFC" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.4">AGENT CANVAS</text>
+  <text x="110" y="92" fill="#5EEAD4" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13.5" font-weight="700" letter-spacing="1.8">LIVE VISUAL WORKSPACE FOR AI AGENTS</text>
+</svg>
