@@ -1,7 +1,7 @@
 {
   "name": "繁體中文",
-  "title": "Agent 負責 build。\n你決定下一步。",
-  "description": "輕巧嘅產品工作空間：睇住 coding agent 起出嚟嘅 App，操作真實畫面，指住要改嘅地方，再由原始碼繼續 build。",
+  "title": "AI Coding Agent 時代\n嘅視覺 UI IDE。",
+  "description": "SwiftUI 有 Previews。用 Agent 寫 Web 一直冇同類工具。一次過睇晒 Claude Code 或 Codex 寫出嚟嘅真實畫面、狀態同流程，再指住一個元素執細節。",
   "demo": "開啟互動 Demo",
   "source": "GitHub 原始碼",
   "start": "免費開始 build",
@@ -116,5 +116,107 @@
   "playbackTitle": "按 Demo，展示完整旅程",
   "playbackIntro": "在同一個持續運行的 App session 播放成功、失敗及復原流程，附操作提示、字幕、暫停、速度及步驟時間軸。",
   "referenceAlt": "選取真實 App 元素、描述修改，再複製連到來源嘅 context 畀 coding agent。",
-  "referenceCaption": "本機真實示例：選取 UI 元素，再明確複製修改要求。畫布唔會將要求傳送到 AI 服務。"
+  "referenceCaption": "本機真實示例：選取 UI 元素，再明確複製修改要求。畫布唔會將要求傳送到 AI 服務。",
+  "stageTitle": "由全個 App 睇到一個元素",
+  "stageIntro": "先睇已實作嘅畫面，再跟一段真實操作，最後複製連住原始碼嘅參考畀 coding agent。",
+  "stageLaunch": "開啟即時畫布",
+  "stageClose": "關閉即時畫布",
+  "stageCopy": "複製",
+  "stageCopied": "已複製",
+  "stageCoverage": "{states} 個狀態 · {flows} 條流程",
+  "stageTabs": [
+    [
+      "01 拉遠睇全局",
+      "一眼睇晒全個 App",
+      "將真實畫面同具名狀態放埋一齊睇，每個預覽都用實際 UI。",
+      "{\n  \"product\": \"StoolSense\",\n  \"states\": {states},\n  \"flows\": {flows},\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"拍攝首頁\",\n    \"source\": \"client/capture.js\"\n  }\n}"
+    ],
+    [
+      "02 跟住流程行",
+      "睇一次儲存失敗同重試",
+      "播放斷線情境，睇到草稿保留，再跟住重試直至成功儲存。",
+      "{\n  \"id\": \"record-offline\",\n  \"title\": \"保存失敗 → 草稿保留 → 重試\",\n  \"steps\": [\n    {\n      \"screen\": \"capture-manual\"\n    },\n    {\n      \"screen\": \"capture-offline\"\n    },\n    {\n      \"screen\": \"result-manual\"\n    }\n  ]\n}"
+    ],
+    [
+      "03 點中一個元素",
+      "畀 Agent 一個準確目標",
+      "揀「冇相片，手動補記」，複製包含畫面、原始碼檔案同 selector 嘅參考。",
+      "{\n  \"product\": \"StoolSense\",\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"拍攝首頁\",\n    \"source\": \"client/capture.js\",\n    \"page\": \"capture\"\n  },\n  \"element\": {\n    \"tag\": \"button\",\n    \"selector\": \"button#manual\"\n  }\n}"
+    ]
+  ],
+  "compareTitle": "邊種方法啱你做 UI Review？",
+  "compareIntro": "邊度可以睇運行緊嘅 UI、跟住流程操作，再交畀 Agent 一個準確嘅修改目標？",
+  "compareCols": [
+    "工作流程",
+    "Agent Canvas",
+    "逐頁撳 localhost",
+    "Storybook",
+    "Figma／Mockups"
+  ],
+  "compareRows": [
+    [
+      "檢視範圍",
+      "成個 App 放喺同一幅畫布",
+      "一次睇一頁",
+      "元件故事",
+      "設計畫板"
+    ],
+    [
+      "檢視內容",
+      "App 原始碼",
+      "App 原始碼",
+      "獨立元件",
+      "繪製或匯入嘅圖層"
+    ],
+    [
+      "具名狀態",
+      "用 fixture 重現情境",
+      "人手重現",
+      "Story args 同 fixture",
+      "獨立變體"
+    ],
+    [
+      "端到端流程",
+      "連接畫面同驗證過嘅播放",
+      "逐步人手操作",
+      "Story 入面寫好嘅互動",
+      "原型連結"
+    ],
+    [
+      "交畀 Agent",
+      "畫面、原始碼同元素 selector",
+      "分享網址再描述目標",
+      "Story 連結同元件資料",
+      "畫板或圖層連結"
+    ],
+    [
+      "修改之後",
+      "由原始碼重建預覽",
+      "重新整理或靠 dev server 更新",
+      "Story 跟住程式碼更新",
+      "人手維持設計同步"
+    ]
+  ],
+  "startGridTitle": "揀個起點就得",
+  "startGridIntro": "可以由現有 repo、可存取嘅網址，或者有 {states} 個狀態嘅示範開始。",
+  "startGridItems": [
+    [
+      "連接原始碼",
+      "現有 Repo",
+      "畀 Claude Code 或 Codex 將真實畫面、fixture 同流程接入畫布。",
+      "設定你嘅 Repo"
+    ],
+    [
+      "桌面擷取",
+      "擷取現有網站",
+      "擷取你有權存取嘅網站，喺本機可編輯副本度檢視。",
+      "睇擷取指引"
+    ],
+    [
+      "公開示範",
+      "即開即玩：{states} 個狀態",
+      "打開 StoolSense，用合成資料試行 {flows} 條真實互動流程。",
+      "打開示範"
+    ]
+  ]
 }

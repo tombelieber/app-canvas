@@ -3,10 +3,9 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md)
 
-## エージェントが作る。
-次を決めるのは、あなた。
+## AI コーディングエージェントのための ビジュアル UI IDE
 
-エージェントが作ったアプリを見て、試して、磨く軽量ワークスペース。実際の画面を確認し、変更したい場所を示して、ソースから開発を続けます。
+SwiftUI には Previews があります。エージェントで作る Web アプリには、同じように見渡せる場がありませんでした。Claude Code や Codex が作った実際の画面、状態、フローを並べ、直したい要素をピンポイントで指定できます。
 
 **[デモを開く](https://agent-canvas-app.pages.dev/demo/?lang=en) · [無料で始める](https://agent-canvas-app.pages.dev/about/ja/start/) · [リリース記事](https://agent-canvas-app.pages.dev/about/ja/release/)**
 

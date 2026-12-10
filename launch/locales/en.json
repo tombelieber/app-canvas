@@ -1,7 +1,7 @@
 {
   "name": "English",
-  "title": "Build with agents.\nShape it live.",
-  "description": "See your real app on one canvas. Try a screen, copy an exact reference, and ask Claude Code or Codex to change it.",
+  "title": "The visual UI IDE\nfor AI coding agents.",
+  "description": "SwiftUI has Previews. Agent-native web dev had nothing. See every real screen, state, and flow Claude Code or Codex built—then point at one exact bit to refine.",
   "demo": "Try the live demo",
   "source": "GitHub source",
   "start": "Get started free",
@@ -116,5 +116,107 @@
   "playbackTitle": "Press Demo to explain a journey",
   "playbackIntro": "Play happy, failure and recovery flows in a continuing app session, with action cues, captions, pause, speed and a step timeline.",
   "referenceAlt": "Select a real app element, describe the change, and copy its source-linked context for your coding agent.",
-  "referenceCaption": "Actual local example: select a UI element and copy an explicit change request. The canvas does not send the request to an AI service."
+  "referenceCaption": "Actual local example: select a UI element and copy an explicit change request. The canvas does not send the request to an AI service.",
+  "stageTitle": "From the whole app to one element.",
+  "stageIntro": "See what shipped, follow a real interaction, then copy a source-linked reference for your coding agent.",
+  "stageLaunch": "Launch live canvas",
+  "stageClose": "Close live canvas",
+  "stageCopy": "Copy",
+  "stageCopied": "Copied",
+  "stageCoverage": "{states} states · {flows} flows",
+  "stageTabs": [
+    [
+      "01 Zoom out",
+      "See the whole app",
+      "Review real screens and named states together, with the actual UI running in each preview.",
+      "{\n  \"product\": \"StoolSense\",\n  \"states\": {states},\n  \"flows\": {flows},\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"Capture home\",\n    \"source\": \"client/capture.js\"\n  }\n}"
+    ],
+    [
+      "02 Trace flows",
+      "Follow a save through failure and retry",
+      "Play the connection loss, see the retained draft, then follow the retry to a successful save.",
+      "{\n  \"id\": \"record-offline\",\n  \"title\": \"Save fails → Draft retained → Retry\",\n  \"steps\": [\n    {\n      \"screen\": \"capture-manual\"\n    },\n    {\n      \"screen\": \"capture-offline\"\n    },\n    {\n      \"screen\": \"result-manual\"\n    }\n  ]\n}"
+    ],
+    [
+      "03 Click 1 exact bit",
+      "Give the agent an exact target",
+      "Pick “Manual entry without photo” to copy a reference with its screen, source file and selector.",
+      "{\n  \"product\": \"StoolSense\",\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"Capture home\",\n    \"source\": \"client/capture.js\",\n    \"page\": \"capture\"\n  },\n  \"element\": {\n    \"tag\": \"button\",\n    \"selector\": \"button#manual\"\n  }\n}"
+    ]
+  ],
+  "compareTitle": "Compare review workflows",
+  "compareIntro": "Where can you see the running UI, follow a flow, and give an agent a precise edit target?",
+  "compareCols": [
+    "Workflow",
+    "Agent Canvas",
+    "Clicking localhost",
+    "Storybook",
+    "Figma / Mockups"
+  ],
+  "compareRows": [
+    [
+      "Review surface",
+      "One canvas for the whole app",
+      "One page at a time",
+      "Component stories",
+      "Design frames"
+    ],
+    [
+      "UI under review",
+      "Original app code",
+      "Original app code",
+      "Components in isolation",
+      "Drawn or imported layers"
+    ],
+    [
+      "Named states",
+      "Fixture-backed cases",
+      "Recreate by hand",
+      "Story args and fixtures",
+      "Separate variants"
+    ],
+    [
+      "End-to-end flows",
+      "Linked screens and checked playback",
+      "Click through manually",
+      "Scripted story interactions",
+      "Prototype links"
+    ],
+    [
+      "Agent handoff",
+      "Screen, source and element selector",
+      "Share a URL and describe the target",
+      "Story link and component context",
+      "Frame or layer link"
+    ],
+    [
+      "After an edit",
+      "Source-backed previews rebuild",
+      "Refresh or use dev-server reload",
+      "Stories refresh with the code",
+      "Keep the design in sync"
+    ]
+  ],
+  "startGridTitle": "Start with anything.",
+  "startGridIntro": "Bring a repository, capture a live URL, or explore the {states}-state example first.",
+  "startGridItems": [
+    [
+      "Source-backed",
+      "Existing Repo",
+      "Have Claude Code or Codex connect your real screens, fixtures and flows to the canvas.",
+      "Set up your repo"
+    ],
+    [
+      "Desktop capture",
+      "Capture Live URL",
+      "Capture a site you can access and review it as an editable local alternative.",
+      "Read the capture guide"
+    ],
+    [
+      "Public demo",
+      "Instant {states}-State Demo",
+      "Open StoolSense and explore {flows} real interaction flows with synthetic data.",
+      "Open the demo"
+    ]
+  ]
 }

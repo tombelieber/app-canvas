@@ -1,7 +1,7 @@
 {
   "name": "Español",
-  "title": "Tu agente construye.\nTú decides lo que sigue.",
-  "description": "Un espacio ligero para ver, probar y mejorar la app que construye tu agente. Explora pantallas reales, señala qué cambiar y sigue trabajando desde el código fuente.",
+  "title": "El IDE visual de UI\npara agentes de programación con IA.",
+  "description": "SwiftUI tiene Previews. Para la web que construyen los agentes no había nada equivalente. Reúne las pantallas reales, los estados y los flujos que creó Claude Code o Codex y señala el elemento exacto que quieres retocar.",
   "demo": "Abrir demo",
   "source": "Código en GitHub",
   "start": "Empezar gratis",
@@ -116,5 +116,107 @@
   "playbackTitle": "Pulsa Demo para explicar un recorrido",
   "playbackIntro": "Reproduce éxito, fallo y recuperación en una sesión continua, con indicaciones, subtítulos, pausa, velocidad y línea temporal.",
   "referenceAlt": "Selecciona un elemento real, describe el cambio y copia su contexto vinculado al código para tu agente.",
-  "referenceCaption": "Ejemplo local real: selecciona un elemento y copia explícitamente la petición. El canvas no la envía a ningún servicio de IA."
+  "referenceCaption": "Ejemplo local real: selecciona un elemento y copia explícitamente la petición. El canvas no la envía a ningún servicio de IA.",
+  "stageTitle": "De toda la app a un solo elemento",
+  "stageIntro": "Revisa las pantallas implementadas, recorre una interacción real y copia una referencia al código para tu agente.",
+  "stageLaunch": "Abrir el lienzo en vivo",
+  "stageClose": "Cerrar el lienzo en vivo",
+  "stageCopy": "Copiar",
+  "stageCopied": "Copiado",
+  "stageCoverage": "{states} estados · {flows} flujos",
+  "stageTabs": [
+    [
+      "01 Amplía la vista",
+      "Mira toda la aplicación",
+      "Revisa juntas las pantallas reales y sus estados identificados. Cada vista previa ejecuta la interfaz original.",
+      "{\n  \"product\": \"StoolSense\",\n  \"states\": {states},\n  \"flows\": {flows},\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"Capture home\",\n    \"source\": \"client/capture.js\"\n  }\n}"
+    ],
+    [
+      "02 Sigue el flujo",
+      "Del fallo de guardado al reintento",
+      "Reproduce el corte de conexión, comprueba que el borrador se conserva y sigue el reintento hasta que se guarda.",
+      "{\n  \"id\": \"record-offline\",\n  \"title\": \"Save fails → Draft retained → Retry\",\n  \"steps\": [\n    {\n      \"screen\": \"capture-manual\"\n    },\n    {\n      \"screen\": \"capture-offline\"\n    },\n    {\n      \"screen\": \"result-manual\"\n    }\n  ]\n}"
+    ],
+    [
+      "03 Selecciona un elemento",
+      "Señala al agente qué debe cambiar",
+      "Selecciona el botón de entrada manual y copia una referencia con la pantalla, el archivo fuente y el selector.",
+      "{\n  \"product\": \"StoolSense\",\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"Capture home\",\n    \"source\": \"client/capture.js\",\n    \"page\": \"capture\"\n  },\n  \"element\": {\n    \"tag\": \"button\",\n    \"selector\": \"button#manual\"\n  }\n}"
+    ]
+  ],
+  "compareTitle": "Compara formas de revisar la interfaz",
+  "compareIntro": "¿Dónde puedes ver la interfaz en marcha, recorrer un flujo e indicar a un agente el punto exacto que debe editar?",
+  "compareCols": [
+    "Flujo de trabajo",
+    "Agent Canvas",
+    "Navegar por localhost",
+    "Storybook",
+    "Figma / Maquetas"
+  ],
+  "compareRows": [
+    [
+      "Ámbito de revisión",
+      "Toda la aplicación en un lienzo",
+      "Una página por vez",
+      "Historias de componentes",
+      "Marcos de diseño"
+    ],
+    [
+      "Interfaz revisada",
+      "Código original de la app",
+      "Código original de la app",
+      "Componentes aislados",
+      "Capas dibujadas o importadas"
+    ],
+    [
+      "Estados identificados",
+      "Casos con datos de prueba",
+      "Reproducción manual",
+      "Args y datos de prueba de la historia",
+      "Variantes separadas"
+    ],
+    [
+      "Flujos de principio a fin",
+      "Pantallas enlazadas y reproducción verificada",
+      "Navegación manual",
+      "Interacciones programadas en historias",
+      "Enlaces del prototipo"
+    ],
+    [
+      "Entrega al agente",
+      "Pantalla, código y selector del elemento",
+      "URL y descripción del objetivo",
+      "Enlace a la historia y contexto del componente",
+      "Enlace al marco o a la capa"
+    ],
+    [
+      "Tras un cambio",
+      "Las vistas se reconstruyen desde el código",
+      "Recarga manual o mediante el servidor de desarrollo",
+      "Las historias se actualizan con el código",
+      "Hay que sincronizar el diseño"
+    ]
+  ],
+  "startGridTitle": "Empieza por lo que tengas",
+  "startGridIntro": "Conecta un repositorio, captura una URL en funcionamiento o prueba primero el ejemplo de {states} estados.",
+  "startGridItems": [
+    [
+      "Con el código fuente",
+      "Repositorio existente",
+      "Pide a Claude Code o Codex que conecte tus pantallas, datos de prueba y flujos al lienzo.",
+      "Configurar tu repositorio"
+    ],
+    [
+      "Captura de escritorio",
+      "Captura una URL en funcionamiento",
+      "Captura un sitio al que tengas acceso y revísalo en una copia local editable.",
+      "Leer la guía de captura"
+    ],
+    [
+      "Demo pública",
+      "Demo inmediata de {states} estados",
+      "Abre StoolSense y recorre {flows} flujos de interacción reales con datos simulados.",
+      "Abrir la demo"
+    ]
+  ]
 }

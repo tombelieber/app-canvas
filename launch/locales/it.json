@@ -1,7 +1,7 @@
 {
   "name": "Italiano",
-  "title": "Il tuo agente costruisce.\nTu dai forma al prossimo passo.",
-  "description": "Uno spazio leggero per vedere, provare e migliorare l’app del tuo agente. Esplora schermate reali, indica cosa cambiare e continua dal codice sorgente.",
+  "title": "L’IDE visuale per interfacce\ndedicato agli agenti di coding AI.",
+  "description": "SwiftUI ha le Previews. Per chi sviluppa sul web con gli agenti mancava uno strumento equivalente. Guarda tutte le schermate, gli stati e i flussi reali creati da Claude Code o Codex e indica l’elemento preciso da ritoccare.",
   "demo": "Apri la demo",
   "source": "Codice su GitHub",
   "start": "Inizia gratis",
@@ -116,5 +116,107 @@
   "playbackTitle": "Premi Demo per spiegare un percorso",
   "playbackIntro": "Riproduci successo, errore e recupero in una sessione continua, con indicazioni, didascalie, pausa, velocità e timeline dei passaggi.",
   "referenceAlt": "Seleziona un elemento reale, descrivi la modifica e copia il contesto collegato al codice per il tuo agente.",
-  "referenceCaption": "Esempio locale reale: seleziona un elemento e copia esplicitamente la richiesta. Il canvas non la invia a servizi AI."
+  "referenceCaption": "Esempio locale reale: seleziona un elemento e copia esplicitamente la richiesta. Il canvas non la invia a servizi AI.",
+  "stageTitle": "Dall’intera app a un singolo elemento",
+  "stageIntro": "Esamina le schermate implementate, segui un’interazione reale e copia un riferimento al codice sorgente per il tuo agente.",
+  "stageLaunch": "Apri il canvas interattivo",
+  "stageClose": "Chiudi il canvas interattivo",
+  "stageCopy": "Copia",
+  "stageCopied": "Copiato",
+  "stageCoverage": "{states} stati · {flows} flussi",
+  "stageTabs": [
+    [
+      "01 Allarga la vista",
+      "Guarda l’intera applicazione",
+      "Esamina insieme schermate reali e stati con un nome. Ogni anteprima esegue l’interfaccia originale.",
+      "{\n  \"product\": \"StoolSense\",\n  \"states\": {states},\n  \"flows\": {flows},\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"Capture home\",\n    \"source\": \"client/capture.js\"\n  }\n}"
+    ],
+    [
+      "02 Segui il flusso",
+      "Dal salvataggio fallito al nuovo tentativo",
+      "Riproduci la caduta di rete, verifica che la bozza resti disponibile e segui il nuovo tentativo fino al salvataggio.",
+      "{\n  \"id\": \"record-offline\",\n  \"title\": \"Save fails → Draft retained → Retry\",\n  \"steps\": [\n    {\n      \"screen\": \"capture-manual\"\n    },\n    {\n      \"screen\": \"capture-offline\"\n    },\n    {\n      \"screen\": \"result-manual\"\n    }\n  ]\n}"
+    ],
+    [
+      "03 Seleziona un elemento",
+      "Indica all’agente il punto esatto",
+      "Seleziona il pulsante di inserimento manuale e copia un riferimento con schermata, file sorgente e selettore.",
+      "{\n  \"product\": \"StoolSense\",\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"Capture home\",\n    \"source\": \"client/capture.js\",\n    \"page\": \"capture\"\n  },\n  \"element\": {\n    \"tag\": \"button\",\n    \"selector\": \"button#manual\"\n  }\n}"
+    ]
+  ],
+  "compareTitle": "Confronta i metodi di revisione dell’interfaccia",
+  "compareIntro": "Dove puoi vedere l’interfaccia in funzione, seguire un flusso e indicare all’agente il punto esatto da modificare?",
+  "compareCols": [
+    "Flusso di lavoro",
+    "Agent Canvas",
+    "Navigazione su localhost",
+    "Storybook",
+    "Figma / Mockup"
+  ],
+  "compareRows": [
+    [
+      "Ambito della revisione",
+      "Tutta l’app su un unico canvas",
+      "Una pagina alla volta",
+      "Story dei componenti",
+      "Frame di design"
+    ],
+    [
+      "Interfaccia in esame",
+      "Codice originale dell’app",
+      "Codice originale dell’app",
+      "Componenti isolati",
+      "Livelli disegnati o importati"
+    ],
+    [
+      "Stati con un nome",
+      "Casi con dati di test",
+      "Ricreati a mano",
+      "Args e dati di test delle story",
+      "Varianti separate"
+    ],
+    [
+      "Flussi end-to-end",
+      "Schermate collegate e riproduzione verificata",
+      "Navigazione manuale",
+      "Interazioni programmate nelle story",
+      "Collegamenti del prototipo"
+    ],
+    [
+      "Passaggio all’agente",
+      "Schermata, sorgente e selettore dell’elemento",
+      "URL e descrizione del punto da cambiare",
+      "Link alla story e contesto del componente",
+      "Link al frame o al livello"
+    ],
+    [
+      "Dopo una modifica",
+      "Anteprime ricostruite dal sorgente",
+      "Ricarica manuale o tramite dev server",
+      "Story aggiornate insieme al codice",
+      "Design da riallineare"
+    ]
+  ],
+  "startGridTitle": "Parti da quello che hai",
+  "startGridIntro": "Collega un repository, acquisisci un URL attivo o prova prima l’esempio con {states} stati.",
+  "startGridItems": [
+    [
+      "Con codice sorgente",
+      "Repository esistente",
+      "Chiedi a Claude Code o Codex di collegare schermate reali, dati di test e flussi al canvas.",
+      "Configura il repository"
+    ],
+    [
+      "Acquisizione desktop",
+      "Acquisisci un URL attivo",
+      "Acquisisci un sito a cui hai accesso ed esaminalo in una copia locale modificabile.",
+      "Leggi la guida all’acquisizione"
+    ],
+    [
+      "Demo pubblica",
+      "Demo immediata con {states} stati",
+      "Apri StoolSense ed esplora {flows} flussi reali con dati sintetici.",
+      "Apri la demo"
+    ]
+  ]
 }

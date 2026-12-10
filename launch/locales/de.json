@@ -1,7 +1,7 @@
 {
   "name": "Deutsch",
-  "title": "Dein Agent baut.\nDu gestaltest den nächsten Schritt.",
-  "description": "Ein leichter Workspace, um die App deines Coding-Agenten anzusehen, zu testen und zu verbessern. Echte Oberflächen prüfen, Änderungen zeigen und direkt am Quellcode weiterbauen.",
+  "title": "Die visuelle UI-IDE\nfür KI-Coding-Agenten.",
+  "description": "SwiftUI hat Previews. Für Web-Apps, die mit Coding-Agenten entstehen, fehlte das Gegenstück. Sieh alle echten Ansichten, Zustände und Abläufe aus Claude Code oder Codex und zeig direkt auf das Element, das du ändern möchtest.",
   "demo": "Demo öffnen",
   "source": "Quellcode auf GitHub",
   "start": "Kostenlos starten",
@@ -116,5 +116,107 @@
   "playbackTitle": "Mit Demo einen Ablauf erklären",
   "playbackIntro": "Erfolg, Fehler und Wiederherstellung laufen in einer fortlaufenden App-Sitzung, mit Aktionshinweisen, Texten, Pause, Tempo und Schritt-Zeitleiste.",
   "referenceAlt": "Wähle ein echtes App-Element, beschreibe die Änderung und kopiere den quellcodebezogenen Kontext für deinen Agenten.",
-  "referenceCaption": "Echtes lokales Beispiel: UI-Element wählen und Änderungswunsch bewusst kopieren. Der Canvas sendet die Anfrage an keinen KI-Dienst."
+  "referenceCaption": "Echtes lokales Beispiel: UI-Element wählen und Änderungswunsch bewusst kopieren. Der Canvas sendet die Anfrage an keinen KI-Dienst.",
+  "stageTitle": "Von der ganzen App zum einzelnen Element",
+  "stageIntro": "Prüfe die umgesetzten Ansichten, verfolge eine echte Interaktion und kopiere eine Referenz zum Quellcode für deinen Agenten.",
+  "stageLaunch": "Live-Canvas öffnen",
+  "stageClose": "Live-Canvas schließen",
+  "stageCopy": "Kopieren",
+  "stageCopied": "Kopiert",
+  "stageCoverage": "{states} Zustände · {flows} Abläufe",
+  "stageTabs": [
+    [
+      "01 Herauszoomen",
+      "Die ganze App überblicken",
+      "Prüfe echte Ansichten und benannte Zustände nebeneinander. Jede Vorschau führt die Originaloberfläche aus.",
+      "{\n  \"product\": \"StoolSense\",\n  \"states\": {states},\n  \"flows\": {flows},\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"Capture home\",\n    \"source\": \"client/capture.js\"\n  }\n}"
+    ],
+    [
+      "02 Abläufe verfolgen",
+      "Vom Speicherfehler bis zum erneuten Speichern",
+      "Spiele die Verbindungsunterbrechung ab, prüfe den erhaltenen Entwurf und verfolge den erfolgreichen zweiten Versuch.",
+      "{\n  \"id\": \"record-offline\",\n  \"title\": \"Save fails → Draft retained → Retry\",\n  \"steps\": [\n    {\n      \"screen\": \"capture-manual\"\n    },\n    {\n      \"screen\": \"capture-offline\"\n    },\n    {\n      \"screen\": \"result-manual\"\n    }\n  ]\n}"
+    ],
+    [
+      "03 Ein Element auswählen",
+      "Dem Agenten eine genaue Stelle zeigen",
+      "Wähle die Schaltfläche zur manuellen Eingabe und kopiere die Referenz mit Ansicht, Quelldatei und Selektor.",
+      "{\n  \"product\": \"StoolSense\",\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"Capture home\",\n    \"source\": \"client/capture.js\",\n    \"page\": \"capture\"\n  },\n  \"element\": {\n    \"tag\": \"button\",\n    \"selector\": \"button#manual\"\n  }\n}"
+    ]
+  ],
+  "compareTitle": "UI-Reviews im Vergleich",
+  "compareIntro": "Wo kannst du die laufende Oberfläche prüfen, einem Ablauf folgen und einem Agenten eine konkrete Änderungsstelle geben?",
+  "compareCols": [
+    "Arbeitsweise",
+    "Agent Canvas",
+    "Durch localhost klicken",
+    "Storybook",
+    "Figma / Mockups"
+  ],
+  "compareRows": [
+    [
+      "Umfang der Prüfung",
+      "Die ganze App auf einem Canvas",
+      "Jeweils eine Seite",
+      "Komponenten-Storys",
+      "Design-Frames"
+    ],
+    [
+      "Geprüfte Oberfläche",
+      "Originaler App-Code",
+      "Originaler App-Code",
+      "Isolierte Komponenten",
+      "Gezeichnete oder importierte Ebenen"
+    ],
+    [
+      "Benannte Zustände",
+      "Fälle mit Testdaten",
+      "Manuell nachstellen",
+      "Story-Args und Testdaten",
+      "Separate Varianten"
+    ],
+    [
+      "Durchgängige Abläufe",
+      "Verknüpfte Ansichten und geprüfte Wiedergabe",
+      "Manuell durchklicken",
+      "Geskriptete Story-Interaktionen",
+      "Prototyp-Links"
+    ],
+    [
+      "Übergabe an Agenten",
+      "Ansicht, Quelle und Elementselektor",
+      "URL und Beschreibung der Stelle",
+      "Story-Link und Komponentenkontext",
+      "Link zum Frame oder zur Ebene"
+    ],
+    [
+      "Nach einer Änderung",
+      "Vorschauen werden aus dem Quellcode neu erstellt",
+      "Seite oder Dev-Server lädt neu",
+      "Storys werden mit dem Code aktualisiert",
+      "Design manuell abgleichen"
+    ]
+  ],
+  "startGridTitle": "Starte mit dem, was du hast",
+  "startGridIntro": "Verbinde ein Repository, erfasse eine erreichbare URL oder probiere das Beispiel mit {states} Zuständen aus.",
+  "startGridItems": [
+    [
+      "Mit Quellcode",
+      "Vorhandenes Repository",
+      "Lass Claude Code oder Codex echte Ansichten, Testdaten und Abläufe mit dem Canvas verbinden.",
+      "Repository einrichten"
+    ],
+    [
+      "Desktop-Erfassung",
+      "Eine Live-URL erfassen",
+      "Erfasse eine Website, auf die du Zugriff hast, und prüfe sie als lokal bearbeitbare Kopie.",
+      "Anleitung zur Erfassung lesen"
+    ],
+    [
+      "Öffentliche Demo",
+      "Sofort-Demo mit {states} Zuständen",
+      "Öffne StoolSense und teste {flows} echte Interaktionsabläufe mit synthetischen Daten.",
+      "Demo öffnen"
+    ]
+  ]
 }

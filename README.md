@@ -42,6 +42,10 @@
 <!-- launch:begin -->
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md)
 
+**The visual UI IDE for AI coding agents.**
+
+SwiftUI has Previews. Agent-native web dev had nothing. See every real screen, state, and flow Claude Code or Codex built—then point at one exact bit to refine.
+
 **[Product & multilingual guides](https://agent-canvas-app.pages.dev/) · [Agent walkthrough](https://agent-canvas-app.pages.dev/about/start/) · [Release story](https://agent-canvas-app.pages.dev/about/release/)**
 
 CLI **v0.17.0** · Demo **77 states · 44 flows · 121 playable entries**, including standalone cases. Viewer: English by default + 10 languages. Example app: English and 繁體中文.

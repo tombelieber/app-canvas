@@ -12,14 +12,18 @@ export async function buildLaunch(outDir, content) {
   content ||= await loadContent();
   const assets = join(outDir, "about/assets");
   await mkdir(assets, { recursive: true });
-  const files = [["launch/launch.css", "launch.css"], ["launch/cloud.js", "cloud.js"], ["launch/analytics.js", "analytics.js"],
+  const fonts = ["schibsted-grotesk", "ibm-plex-sans", "jetbrains-mono"].flatMap(family =>
+    ["latin", "latin-ext"].map(subset => `fonts/${family}-${subset}.woff2`));
+  const files = [["launch/launch.css", "launch.css"], ["launch/interactive.js", "interactive.js"],
+    ["launch/cloud.js", "cloud.js"], ["launch/analytics.js", "analytics.js"],
+    ...fonts.map(font => [`launch/assets/${font}`, font]),
     ...demoAssetCopies().map(shot => [shot.source, shot.asset])];
   for (const [from, to] of files) {
     const destination = join(assets, to);
     await mkdir(dirname(destination), { recursive: true });
     await copyFile(join(root, from), destination);
   }
-  await writeFile(join(assets, "icon.svg"), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><rect width="28" height="28" rx="5" fill="#f6f8fb"/><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="#315be8" stroke-width="2"/><path d="m13 12 11 4-4 2-2 6-5-12Z" fill="#315be8" stroke="#f6f8fb" stroke-width="1.3"/></svg>');
+  await writeFile(join(assets, "icon.svg"), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><rect width="28" height="28" rx="5" fill="#ffffff"/><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="#0f6b75" stroke-width="1.6"/><path d="m13 12 11 4-4 2-2 6-5-12Z" fill="#0f6b75" stroke="#ffffff" stroke-width="1.6"/></svg>');
   const urls = [publicSiteUrl];
   for (const locale of languages) for (const page of ["product", "start", "release"]) {
     const pathname = `about/${locale === "en" ? "" : `${locale}/`}${page === "product" ? "" : `${page}/`}`;

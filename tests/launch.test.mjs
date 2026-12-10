@@ -103,7 +103,7 @@ test("the free product journey uses a real demo, current install pins and visibl
   const content = await loadContent();
   const html = renderPage("en", "product", content);
   assert.ok(html.includes("<title>Agent Canvas — Visual Workspace for Claude Code &amp; Codex</title>"));
-  assert.ok(html.includes("Build with agents.<br>Shape it live."));
+  assert.ok(html.includes("The visual UI IDE<br>for AI coding agents."));
   assert.ok(html.includes('rel="canonical" href="https://agent-canvas-app.pages.dev/"'));
   assert.ok(html.includes('hreflang="zh-TW" href="https://agent-canvas-app.pages.dev/about/zh-TW/"'));
   assert.ok(html.includes('href="/app-canvas/about/assets/launch.css"'));

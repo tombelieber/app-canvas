@@ -1,7 +1,7 @@
 {
   "name": "简体中文",
-  "title": "Agent 负责 build。\n你决定下一步。",
-  "description": "轻巧的产品工作空间：查看 coding agent 构建的 App，操作真实界面，指出要改的地方，再从源代码继续构建。",
+  "title": "面向 AI 编程助手的\n可视化 UI IDE",
+  "description": "SwiftUI 有 Previews，而用智能体开发 Web 一直缺少同类工具。把 Claude Code 或 Codex 写出的真实页面、状态和流程放在一起查看，再点中具体元素来调整。",
   "demo": "打开交互 Demo",
   "source": "GitHub 源码",
   "start": "免费开始构建",
@@ -116,5 +116,107 @@
   "playbackTitle": "点击 Demo，展示完整旅程",
   "playbackIntro": "在持续运行的 App session 中播放成功、失败和恢复流程，附操作提示、字幕、暂停、速度和步骤时间轴。",
   "referenceAlt": "选择真实 App 元素、描述修改，再复制关联源代码的上下文给 coding agent。",
-  "referenceCaption": "本机真实示例：选择 UI 元素并明确复制修改要求。画布不会将要求发送到 AI 服务。"
+  "referenceCaption": "本机真实示例：选择 UI 元素并明确复制修改要求。画布不会将要求发送到 AI 服务。",
+  "stageTitle": "从整个应用到一个元素",
+  "stageIntro": "查看已经实现的界面，走一遍真实流程，再把关联源代码的引用交给编程助手。",
+  "stageLaunch": "打开实时画布",
+  "stageClose": "关闭实时画布",
+  "stageCopy": "复制",
+  "stageCopied": "已复制",
+  "stageCoverage": "{states} 个状态 · {flows} 条流程",
+  "stageTabs": [
+    [
+      "01 缩小看全局",
+      "看清整个应用",
+      "把真实页面和具名状态摆在一起，每个预览均运行实际界面。",
+      "{\n  \"product\": \"StoolSense\",\n  \"states\": {states},\n  \"flows\": {flows},\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"拍攝首頁\",\n    \"source\": \"client/capture.js\"\n  }\n}"
+    ],
+    [
+      "02 追踪流程",
+      "跟踪一次保存失败与重试",
+      "回放断网，看草稿如何保留，再重试直至保存成功。",
+      "{\n  \"id\": \"record-offline\",\n  \"title\": \"保存失敗 → 草稿保留 → 重試\",\n  \"steps\": [\n    {\n      \"screen\": \"capture-manual\"\n    },\n    {\n      \"screen\": \"capture-offline\"\n    },\n    {\n      \"screen\": \"result-manual\"\n    }\n  ]\n}"
+    ],
+    [
+      "03 点中一个元素",
+      "给助手明确的修改目标",
+      "选中手动录入按钮，复制其中包含页面、源文件与选择器的引用。",
+      "{\n  \"product\": \"StoolSense\",\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"拍攝首頁\",\n    \"source\": \"client/capture.js\",\n    \"page\": \"capture\"\n  },\n  \"element\": {\n    \"tag\": \"button\",\n    \"selector\": \"button#manual\"\n  }\n}"
+    ]
+  ],
+  "compareTitle": "比较界面评审方式",
+  "compareIntro": "在哪里能查看运行中的界面、走通流程，并给编程助手明确的修改目标？",
+  "compareCols": [
+    "工作流程",
+    "Agent Canvas",
+    "逐页点击 localhost",
+    "Storybook",
+    "Figma／设计稿"
+  ],
+  "compareRows": [
+    [
+      "评审范围",
+      "整套应用在一张画布上",
+      "一次一个页面",
+      "组件用例",
+      "设计画板"
+    ],
+    [
+      "评审对象",
+      "应用原始代码",
+      "应用原始代码",
+      "独立组件",
+      "绘制或导入的图层"
+    ],
+    [
+      "具名状态",
+      "由测试数据构造的用例",
+      "手动重现",
+      "Story 参数和测试数据",
+      "单独的变体"
+    ],
+    [
+      "端到端流程",
+      "相连的页面与经过验证的回放",
+      "手动逐步操作",
+      "Story 内的脚本交互",
+      "原型连线"
+    ],
+    [
+      "交给助手",
+      "页面、源文件与元素选择器",
+      "分享网址并描述目标",
+      "Story 链接和组件信息",
+      "画板或图层链接"
+    ],
+    [
+      "修改后",
+      "按源代码重建预览",
+      "刷新或由开发服务器重载",
+      "Story 随代码刷新",
+      "手动同步设计稿"
+    ]
+  ],
+  "startGridTitle": "从手头已有的内容开始",
+  "startGridIntro": "连接仓库、采集一个实际网址，或先试用包含 {states} 个状态的示例。",
+  "startGridItems": [
+    [
+      "连接源码",
+      "已有代码仓库",
+      "让 Claude Code 或 Codex 把真实页面、测试数据和流程接入画布。",
+      "配置仓库"
+    ],
+    [
+      "桌面采集",
+      "采集实际网址",
+      "采集你有权访问的网站，在可编辑的本地副本中评审。",
+      "阅读采集指南"
+    ],
+    [
+      "公开演示",
+      "即开即用的 {states} 状态演示",
+      "打开 StoolSense，用合成数据探索 {flows} 条真实交互流程。",
+      "打开演示"
+    ]
+  ]
 }

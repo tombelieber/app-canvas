@@ -3,10 +3,9 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md)
 
-## Je agent bouwt.
-Jij bepaalt de volgende stap.
+## De visuele UI-IDE voor AI-codeagents.
 
-Een lichte werkruimte om de app van je coding-agent te bekijken, testen en verbeteren. Bekijk echte schermen, wijs wijzigingen aan en bouw verder vanuit de broncode.
+SwiftUI heeft Previews. Voor webontwikkeling met codeagents ontbrak zoiets. Bekijk alle echte schermen, toestanden en flows die Claude Code of Codex heeft gebouwd en wijs precies aan welk element je wilt aanpassen.
 
 **[Open de demo](https://agent-canvas-app.pages.dev/demo/?lang=en) · [Gratis beginnen](https://agent-canvas-app.pages.dev/about/nl/start/) · [Releaseverhaal](https://agent-canvas-app.pages.dev/about/nl/release/)**
 

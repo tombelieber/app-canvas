@@ -3,10 +3,9 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md)
 
-## Agent 负责 build。
-你决定下一步。
+## 面向 AI 编程助手的 可视化 UI IDE
 
-轻巧的产品工作空间：查看 coding agent 构建的 App，操作真实界面，指出要改的地方，再从源代码继续构建。
+SwiftUI 有 Previews，而用智能体开发 Web 一直缺少同类工具。把 Claude Code 或 Codex 写出的真实页面、状态和流程放在一起查看，再点中具体元素来调整。
 
 **[打开交互 Demo](https://agent-canvas-app.pages.dev/demo/zh-TW/?lang=zh-TW) · [免费开始构建](https://agent-canvas-app.pages.dev/about/zh-CN/start/) · [产品发布文章](https://agent-canvas-app.pages.dev/about/zh-CN/release/)**
 

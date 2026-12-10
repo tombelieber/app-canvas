@@ -3,10 +3,9 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md)
 
-## Dein Agent baut.
-Du gestaltest den nächsten Schritt.
+## Die visuelle UI-IDE für KI-Coding-Agenten.
 
-Ein leichter Workspace, um die App deines Coding-Agenten anzusehen, zu testen und zu verbessern. Echte Oberflächen prüfen, Änderungen zeigen und direkt am Quellcode weiterbauen.
+SwiftUI hat Previews. Für Web-Apps, die mit Coding-Agenten entstehen, fehlte das Gegenstück. Sieh alle echten Ansichten, Zustände und Abläufe aus Claude Code oder Codex und zeig direkt auf das Element, das du ändern möchtest.
 
 **[Demo öffnen](https://agent-canvas-app.pages.dev/demo/?lang=en) · [Kostenlos starten](https://agent-canvas-app.pages.dev/about/de/start/) · [Release-Artikel](https://agent-canvas-app.pages.dev/about/de/release/)**
 

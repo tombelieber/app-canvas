@@ -3,10 +3,9 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md)
 
-## O agente constrói.
-Você dá forma ao próximo passo.
+## A IDE visual de interfaces para agentes de programação com IA.
 
-Um espaço leve para ver, testar e melhorar a app do seu agente. Explore ecrãs reais, aponte o que mudar e continue a construir a partir do código.
+O SwiftUI tem Previews. Faltava algo equivalente para a web desenvolvida com agentes. Veja todas as telas, estados e fluxos reais criados pelo Claude Code ou pelo Codex e aponte o elemento exato que quer ajustar.
 
 **[Abrir demonstração](https://agent-canvas-app.pages.dev/demo/?lang=en) · [Começar grátis](https://agent-canvas-app.pages.dev/about/pt/start/) · [Artigo de lançamento](https://agent-canvas-app.pages.dev/about/pt/release/)**
 

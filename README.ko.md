@@ -3,10 +3,9 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md)
 
-## 에이전트가 만듭니다.
-다음은 당신이 결정합니다.
+## AI 코딩 에이전트를 위한 시각적 UI IDE
 
-코딩 에이전트가 만든 앱을 보고, 사용하고, 다듬는 가벼운 워크스페이스. 실제 화면에서 바꿀 곳을 가리키고 소스에서 계속 빌드하세요.
+SwiftUI에는 Previews가 있습니다. 에이전트로 웹을 개발할 때는 그에 해당하는 도구가 없었습니다. Claude Code나 Codex가 만든 실제 화면, 상태, 흐름을 한눈에 보고 다듬고 싶은 요소를 콕 집으세요.
 
 **[데모 열기](https://agent-canvas-app.pages.dev/demo/?lang=en) · [무료로 시작](https://agent-canvas-app.pages.dev/about/ko/start/) · [출시 이야기](https://agent-canvas-app.pages.dev/about/ko/release/)**
 

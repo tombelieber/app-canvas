@@ -1,7 +1,7 @@
 {
   "name": "Nederlands",
-  "title": "Je agent bouwt.\nJij bepaalt de volgende stap.",
-  "description": "Een lichte werkruimte om de app van je coding-agent te bekijken, testen en verbeteren. Bekijk echte schermen, wijs wijzigingen aan en bouw verder vanuit de broncode.",
+  "title": "De visuele UI-IDE\nvoor AI-codeagents.",
+  "description": "SwiftUI heeft Previews. Voor webontwikkeling met codeagents ontbrak zoiets. Bekijk alle echte schermen, toestanden en flows die Claude Code of Codex heeft gebouwd en wijs precies aan welk element je wilt aanpassen.",
   "demo": "Open de demo",
   "source": "Broncode op GitHub",
   "start": "Gratis beginnen",
@@ -116,5 +116,107 @@
   "playbackTitle": "Druk op Demo om een flow uit te leggen",
   "playbackIntro": "Speel succes, fouten en herstel af in één doorlopende appsessie, met actieaanwijzingen, bijschriften, pauze, snelheid en tijdlijn.",
   "referenceAlt": "Selecteer een echt app-element, beschrijf de wijziging en kopieer de broncodecontext voor je agent.",
-  "referenceCaption": "Echt lokaal voorbeeld: selecteer een UI-element en kopieer bewust het wijzigingsverzoek. Het canvas stuurt dit niet naar een AI-dienst."
+  "referenceCaption": "Echt lokaal voorbeeld: selecteer een UI-element en kopieer bewust het wijzigingsverzoek. Het canvas stuurt dit niet naar een AI-dienst.",
+  "stageTitle": "Van de hele app naar één element",
+  "stageIntro": "Bekijk de gebouwde schermen, volg een echte interactie en kopieer een verwijzing naar de broncode voor je codeagent.",
+  "stageLaunch": "Livecanvas openen",
+  "stageClose": "Livecanvas sluiten",
+  "stageCopy": "Kopiëren",
+  "stageCopied": "Gekopieerd",
+  "stageCoverage": "{states} toestanden · {flows} flows",
+  "stageTabs": [
+    [
+      "01 Zoom uit",
+      "Overzie de hele app",
+      "Bekijk echte schermen en benoemde toestanden naast elkaar. Elke preview draait de oorspronkelijke interface.",
+      "{\n  \"product\": \"StoolSense\",\n  \"states\": {states},\n  \"flows\": {flows},\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"Capture home\",\n    \"source\": \"client/capture.js\"\n  }\n}"
+    ],
+    [
+      "02 Volg de flows",
+      "Van mislukte opslag tot geslaagde herkansing",
+      "Speel het verbindingsverlies af, controleer of het concept behouden blijft en volg de tweede opslagpoging.",
+      "{\n  \"id\": \"record-offline\",\n  \"title\": \"Save fails → Draft retained → Retry\",\n  \"steps\": [\n    {\n      \"screen\": \"capture-manual\"\n    },\n    {\n      \"screen\": \"capture-offline\"\n    },\n    {\n      \"screen\": \"result-manual\"\n    }\n  ]\n}"
+    ],
+    [
+      "03 Kies één element",
+      "Wijs je agent de exacte plek",
+      "Selecteer de knop voor handmatige invoer en kopieer de verwijzing met scherm, bronbestand en selector.",
+      "{\n  \"product\": \"StoolSense\",\n  \"screen\": {\n    \"id\": \"capture-home\",\n    \"title\": \"Capture home\",\n    \"source\": \"client/capture.js\",\n    \"page\": \"capture\"\n  },\n  \"element\": {\n    \"tag\": \"button\",\n    \"selector\": \"button#manual\"\n  }\n}"
+    ]
+  ],
+  "compareTitle": "Vergelijk manieren om je UI te beoordelen",
+  "compareIntro": "Waar kun je de werkende interface bekijken, een flow doorlopen en je agent precies vertellen waar die iets moet wijzigen?",
+  "compareCols": [
+    "Werkwijze",
+    "Agent Canvas",
+    "Door localhost klikken",
+    "Storybook",
+    "Figma / Mock-ups"
+  ],
+  "compareRows": [
+    [
+      "Bereik van de review",
+      "De hele app op één canvas",
+      "Eén pagina tegelijk",
+      "Stories per component",
+      "Ontwerpframes"
+    ],
+    [
+      "Getoonde interface",
+      "Oorspronkelijke appcode",
+      "Oorspronkelijke appcode",
+      "Losse componenten",
+      "Getekende of geïmporteerde lagen"
+    ],
+    [
+      "Benoemde toestanden",
+      "Scenario’s met testdata",
+      "Handmatig nabootsen",
+      "Story-args en testdata",
+      "Aparte varianten"
+    ],
+    [
+      "End-to-endflows",
+      "Gekoppelde schermen en getoetste weergave",
+      "Handmatig doorklikken",
+      "Gescripte interacties in stories",
+      "Prototypelinks"
+    ],
+    [
+      "Overdracht aan je agent",
+      "Scherm, broncode en elementselector",
+      "URL met een beschrijving van het doel",
+      "Storylink en componentcontext",
+      "Link naar het frame of de laag"
+    ],
+    [
+      "Na een wijziging",
+      "Previews worden opnieuw gebouwd vanuit de broncode",
+      "Pagina of devserver herladen",
+      "Stories worden bijgewerkt met de code",
+      "Ontwerp handmatig bijwerken"
+    ]
+  ],
+  "startGridTitle": "Begin met wat je hebt",
+  "startGridIntro": "Koppel een repository, leg een werkende URL vast of probeer eerst het voorbeeld met {states} toestanden.",
+  "startGridItems": [
+    [
+      "Met broncode",
+      "Bestaande repository",
+      "Laat Claude Code of Codex je echte schermen, testdata en flows aan het canvas koppelen.",
+      "Repository instellen"
+    ],
+    [
+      "Desktopopname",
+      "Leg een werkende URL vast",
+      "Leg een site vast waar je toegang toe hebt en beoordeel die in een bewerkbare lokale kopie.",
+      "Lees de opnamehandleiding"
+    ],
+    [
+      "Openbare demo",
+      "Direct een demo met {states} toestanden",
+      "Open StoolSense en verken {flows} echte interactieflows met synthetische data.",
+      "Open de demo"
+    ]
+  ]
 }
