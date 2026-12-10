@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { normalizeElementReference } from "../lib/agent-reference.mjs";
-export function useBridge(onExit, onPick) {
+export function useBridge(onExit, onPick, onActivity) {
   const registry = useRef(new Map()), pending = useRef(new Map()), waiting = useRef(new Map()), exit = useRef(onExit);
   exit.current = onExit;
+  const activity = useRef(onActivity); activity.current = onActivity;
   const picked = useRef(onPick); picked.current = onPick;
   const [states, setStates] = useState({});
   useEffect(() => {
@@ -10,7 +11,11 @@ export function useBridge(onExit, onPick) {
       if (event.data?.channel !== "app-canvas") return;
       const entry = [...registry.current.entries()].find(([, frame]) => frame.element.contentWindow === event.source && frame.origin === event.origin);
       if (!entry) return;
-      const [id] = entry;
+      const [id, frame] = entry;
+      // Initial documents carry their epoch. Full-document app navigations
+      // may drop it from the URL and are fenced by their document ID.
+      if (event.data.epoch && event.data.epoch !== frame.epoch) return;
+      if (event.data.type === "activity" && event.data.documentId === frame.documentId) activity.current?.(id);
       if (event.data.type === "navigating" && event.data.documentId === entry[1].documentId) {
         entry[1].navigating = true; entry[1].ready = false;
       }
@@ -38,7 +43,7 @@ export function useBridge(onExit, onPick) {
           }
         }
         setStates((old) => {
-        const next = { ready: event.data.ready === true, error: String(event.data.error || ""), height: Number(event.data.height) };
+        const next = { epoch: frame.epoch, ready: event.data.ready === true, error: String(event.data.error || ""), height: Number(event.data.height) };
         return JSON.stringify(old[id]) === JSON.stringify(next) ? old : { ...old, [id]: next };
         });
       }
@@ -59,8 +64,8 @@ export function useBridge(onExit, onPick) {
     return () => { window.removeEventListener("message", receive); for (const request of pending.current.values()) { clearTimeout(request.timer); request.reject(Error("Preview closed")); } for (const waiters of waiting.current.values()) for (const waiter of waiters) { clearTimeout(waiter.timer); waiter.reject(Error("Preview closed")); } };
   }, []);
   const register = useCallback((id, element, url) => {
-    if (element) registry.current.set(id, { element, origin: new URL(url, location.href).origin, epoch: new URL(url, location.href).searchParams.get("__canvas_epoch") });
-    else { registry.current.delete(id); setStates(old => { const next = { ...old }; delete next[id]; return next; }); }
+    if (element) registry.current.set(id, { element, source: url, origin: new URL(url, location.href).origin, epoch: new URL(url, location.href).searchParams.get("__canvas_epoch") });
+    else if (registry.current.get(id)?.source === url) { registry.current.delete(id); setStates(old => { const next = { ...old }; delete next[id]; return next; }); }
   }, []);
   const send = useCallback((id, message) => {
     const frame = registry.current.get(id);

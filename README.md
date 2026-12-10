@@ -5,7 +5,7 @@
 
 **[Product & multilingual guides](https://agent-canvas-app.pages.dev/) · [Agent walkthrough](https://agent-canvas-app.pages.dev/about/start/) · [Release story](https://agent-canvas-app.pages.dev/about/release/)**
 
-CLI **v0.16.2** · Demo **77 states · 44 flows · 121 playable entries**, including standalone cases. Viewer: English by default + 10 languages. Example app: English and 繁體中文.
+CLI **v0.17.0** · Demo **77 states · 44 flows · 121 playable entries**, including standalone cases. Viewer: English by default + 10 languages. Example app: English and 繁體中文.
 <!-- launch:end -->
 
 **Build with agents. Shape it live.**
@@ -72,7 +72,7 @@ bundle a universal device renderer; viewer checks and native checks are separate
 Requires Node.js 22+ and Chromium installed through Playwright. Viewer controls default to English, with a persistent switcher for all 11 launch languages. App screen titles and contents remain in their original language.
 
 ```sh
-npm install -g github:tombelieber/app-canvas#v0.16.2
+npm install -g github:tombelieber/app-canvas#v0.17.0
 agent-canvas browsers
 agent-canvas demo
 ```

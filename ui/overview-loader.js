@@ -42,7 +42,6 @@ export function createOverviewLoader({ load, show, evict, error, capacity = OVER
       for (const source of wanted.values()) {
         const previous = cache.get(source.id);
         if (previous?.url === source.url) { cache.delete(source.id); cache.set(source.id, source); }
-        else if (previous) { cache.delete(source.id); evict(source.id); }
       }
       queue = [...wanted.values()]; pump();
     },

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { languages } from '../lib/locales.mjs';
 import { initialLocale, translator, validateMessages } from '../ui/i18n-core.mjs';
 const messages = Object.fromEntries(await Promise.all(languages.map(async l => [l, JSON.parse(await readFile(new URL(`../ui/locales/${l}.json`, import.meta.url)))])));
@@ -23,7 +23,7 @@ test('count parameters and app-owned content remain intact', () => {
 
 test('viewer literal translation calls exist in the canonical dictionary', async () => {
  const { default: ts } = await import('typescript');
- for (const file of ['canvas.jsx','WorkbenchChrome.jsx','JourneyPanel.jsx','DemoPlayer.jsx','ScreenNode.jsx','AgentReference.jsx','PlaylistSelect.jsx','i18n.jsx','NativeOverviewPlane.jsx','OverviewPlane.jsx']) {
+ for (const file of (await readdir(new URL("../ui/", import.meta.url))).filter(name => name.endsWith(".jsx"))) {
   const source = ts.createSourceFile(file, await readFile(new URL('../ui/'+file, import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.JSX);
   const visit = node => { if(ts.isCallExpression(node) && node.expression.getText(source)==='t' && ts.isStringLiteral(node.arguments[0])) assert.ok(Object.hasOwn(messages.en,node.arguments[0].text),file+': '+node.arguments[0].text); ts.forEachChild(node,visit); }; visit(source);
  }

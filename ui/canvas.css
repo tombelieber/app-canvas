@@ -206,3 +206,85 @@ kbd {font:11px inherit;opacity:.65;border:1px solid currentColor;border-radius:3
 
 .language-picker {width:110px;max-width:110px;min-width:76px;height:44px;padding:6px;border:1px solid #d6dde1;border-radius:6px;background:white;color:#24444b;font:inherit;font-size:12px}
 @media(max-width:600px){.language-picker{width:76px;max-width:76px;font-size:11px}.workspace-dock .operate-app{display:none}}
+
+.global-controls {display:flex;align-items:center;gap:5px;min-width:0}
+.global-controls-menu {display:none}
+.global-controls-menu:has(.global-custom) {display:flex}
+.global-controls-menu > :not(.global-custom) {display:none}
+.global-controls-dock .global-custom {display:none}
+.global-select {display:flex;align-items:center;gap:4px;min-width:0;font-size:11px;color:#4d626e}
+.global-select span {max-width:116px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.global-select select {min-width:0;max-width:105px;height:38px;padding:4px;border:1px solid #d6dde1;border-radius:6px;background:white;color:#24444b;font:inherit}
+.theme-switch {display:flex;gap:1px;padding:2px;border:1px solid #d6dde1;border-radius:7px;background:#f5f8fa}
+.workspace-dock .theme-switch button {display:flex;align-items:center;gap:4px;padding:3px 6px;min-height:34px;border-color:transparent;background:transparent;white-space:nowrap;font-size:11px}
+.theme-switch button span:first-child {font-size:15px;line-height:1}
+.workspace-dock .theme-switch button[aria-pressed="true"] {background:#fff;border-color:#c2d4dc;color:#22636d;box-shadow:0 1px 2px #173c4a18}
+.workspace-floating {max-width:calc(100vw - 16px)}
+.workspace-floating .workspace-dock {width:max-content;max-width:100%}
+.workspace-floating .global-controls-dock {display:none}
+.workspace-floating .global-controls-menu {display:flex}
+.workspace-floating .global-controls-menu > *,.global-controls-menu > :not(.global-custom) {display:flex}
+.update-paused {display:flex;align-items:center;gap:4px;color:#715b34;font-size:11px;white-space:nowrap}
+.workspace-dock .update-paused button {min-height:34px;padding:4px 7px}
+.sync-status {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.sync-status i {display:inline-block;margin-right:6px}
+.viewport-filter {padding:4px 7px 5px;margin:0;border:1px solid #d9dde3;border-radius:6px;min-width:0}
+.viewport-filter legend {font-size:11px;color:#51636f;padding:0 3px}
+.viewport-option {display:flex;align-items:center;gap:6px;min-height:27px}
+.scope-toolbar .viewport-option label,.panel-menu .viewport-option label {flex:1;display:flex;flex-direction:row;align-items:center;gap:6px;min-height:25px;font-size:12px}
+.scope-toolbar .viewport-option input,.panel-menu .viewport-option input {width:15px;height:15px;min-height:0;padding:0;margin:0;accent-color:#287b83}
+.viewport-option small {margin-right:3px;color:#64717d;font-size:11px;font-variant-numeric:tabular-nums}
+.viewport-option button,.workspace-dock .viewport-option button {min-height:24px;padding:2px 5px;font-size:11px}
+.surface-badge {display:inline-block;border-radius:4px;padding:3px 6px;color:#216a76;background:#e5f5f7;font-size:11px}
+.screen-surface {position:relative}
+.flow-stage .react-flow__node:has(.is-interactive) {z-index:10!important}
+.action-edge .react-flow__edge-textwrapper {pointer-events:all}
+.action-edge .react-flow__edge-text {font-weight:600;pointer-events:none}
+.action-edge:hover .react-flow__edge-path,.action-edge[data-related="true"] .react-flow__edge-path {stroke-width:3.5}
+.action-edge:hover .react-flow__edge-textbg {stroke-width:2}
+.flow-source-handle {background:#0d99ff}
+.flow-label-plane {position:absolute;z-index:5;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.flow-label-pill {position:absolute;left:0;top:0;padding:4px 9px;border-radius:6px;border:1.5px solid #0d99ff;background:#fff;color:#22435e;font-size:13px;font-weight:600;line-height:1.25;white-space:nowrap}
+.is-presenting .flow-label-plane,.is-presenting .trigger-plane {display:none}
+.trigger-plane {position:absolute;z-index:6;left:0;top:0;width:0;height:0;overflow:visible;transform-origin:0 0;pointer-events:none}
+.trigger-hotspot {position:absolute;transform:translate(-50%,-50%);width:15px;height:15px;border:2px solid white;border-radius:50%;background:#0d99ff;box-shadow:0 0 0 2px #0d99ff55}
+.flow-link-group h4 {margin:9px 0 3px;font-size:11px;color:#536671}
+@media (max-width:1180px) {
+ .global-controls-dock .global-select span,.theme-name {display:none}
+}
+@media (max-width:999px) {
+ .sync-status {display:none}
+}
+@media (max-width:899px) {
+ .global-controls-dock {display:none}
+ .global-controls-menu {display:flex;flex-wrap:wrap}
+ .global-controls-menu > *,.global-controls-menu > :not(.global-custom) {display:flex}
+ .global-controls-menu .theme-name {display:inline}
+ .global-controls-menu .global-select {flex-direction:row}
+ .global-controls-menu .global-select span {display:block;max-width:120px}
+}
+@media (max-width:650px) {
+ .update-paused span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (max-width:375px) {
+ .workspace-dock {gap:2px}
+ .workspace-dock button {padding-inline:4px;font-size:11px}
+ .workspace-dock .language-picker {min-width:63px;width:63px}
+ .workspace-dock:has(.update-paused) .mode-switch {display:none}
+}
+.dock-icon {display:none}
+.action-edge .react-flow__edge-text {pointer-events:all}
+@media (max-width:440px) {
+ .workspace-dock .panels-toggle,.workspace-dock .drawer-toggle {width:30px;flex:none;text-align:center}
+ .panels-toggle > span:first-child,.drawer-toggle > span:first-child {display:none}
+ .dock-icon {display:inline;font-size:16px}
+ .workspace-dock > .mode-switch {min-width:0}
+ .workspace-dock .mode-switch button {min-width:44px;max-width:56px;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:1140px) {
+ .workspace-dock > .operate-app {display:none}
+}
+@media (max-width:999px) {
+ .workspace-dock > .fit-button {display:none}
+ .global-controls-dock .app-locale-picker {max-width:76px}
+}

@@ -64,3 +64,25 @@ test("returning to a cancelled source reloads it even before the old request set
   assert.deepEqual(shown, ["case-0"]);
   loader.close();
 });
+
+test("a replacement fetch leaves the current preview displayed until the swap", async () => {
+  const jobs = new Map(), displayed = new Map(), evicted = [], errors = [];
+  const loader = createOverviewLoader({
+    load: source => new Promise((resolve, reject) => jobs.set(source.url, { resolve, reject })),
+    show: (source, document) => displayed.set(source.id, document),
+    evict: id => { displayed.delete(id); evicted.push(id); },
+    error: source => errors.push(source.url),
+  });
+  loader.sync([{ id: "a", url: "/r1" }]); await tick();
+  jobs.get("/r1").resolve("first"); await loader.idle();
+  loader.sync([{ id: "a", url: "/r2" }]); await tick();
+  assert.equal(displayed.get("a"), "first");
+  jobs.get("/r2").reject(Error("resource unavailable")); await loader.idle();
+  assert.deepEqual(errors, ["/r2"]);
+  assert.equal(displayed.get("a"), "first");
+  loader.sync([{ id: "a", url: "/r3" }]); await tick();
+  jobs.get("/r3").resolve("third"); await loader.idle();
+  assert.equal(displayed.get("a"), "third");
+  assert.deepEqual(evicted, []);
+  loader.close();
+});

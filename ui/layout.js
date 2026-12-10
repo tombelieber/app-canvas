@@ -8,8 +8,9 @@ export function layoutScreens(screens, manifest, groups, options = {}) {
       const width = s.viewport?.width || 390, height = s.viewport?.height || 844;
       const h = height * 390 / width;
       const nodeWidth = 390, nodeHeight = h + 48;
+      const measured = manifest.screens?.[s.id];
       graph.setNode(s.id, { width: nodeWidth, height: nodeHeight + 52 });
-      return { id: s.id, type: "screen", data: { screen: s, width: nodeWidth, compact: false, height: h, viewport: { width, height }, url: manifest.screens?.[s.id]?.url, domUrl: manifest.screens?.[s.id]?.domUrl, sharedUrl: manifest.screens?.[s.id]?.sharedUrl, error: manifest.screens?.[s.id]?.error }, style: { width: nodeWidth, height: nodeHeight }, initialWidth: nodeWidth, initialHeight: nodeHeight, draggable: false };
+      return { id: s.id, type: "screen", data: { screen: s, frameRevision: measured?.frameRevision, surface: s.surface || measured?.surface, triggers: measured?.triggers, triggerHeight: measured?.height, width: nodeWidth, compact: false, height: h, viewport: { width, height }, url: manifest.screens?.[s.id]?.url, domUrl: manifest.screens?.[s.id]?.domUrl, sharedUrl: manifest.screens?.[s.id]?.sharedUrl, error: manifest.screens?.[s.id]?.error }, style: { width: nodeWidth, height: nodeHeight }, initialWidth: nodeWidth, initialHeight: nodeHeight, draggable: false };
     });
     for (const f of options.flows || []) if (graph.hasNode(f.from) && graph.hasNode(f.to) && f.from !== f.to) graph.setEdge(f.from, f.to);
     dagre.layout(graph);
@@ -75,6 +76,10 @@ export function layoutScreens(screens, manifest, groups, options = {}) {
           width: 390,
           height: h,
           url: m.url,
+          frameRevision: m.frameRevision,
+          surface: s.surface || m.surface,
+          triggers: m.triggers,
+          triggerHeight: m.height,
           domUrl: m.domUrl,
           sharedUrl: m.sharedUrl,
           viewport: { width: m.width || s.viewport?.width || 390, height: m.height || s.viewport?.height || 844 },

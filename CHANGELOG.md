@@ -1,5 +1,13 @@
 # Agent Canvas
 
+## 0.17.0
+
+- Add Storybook-style global toolbar controls for Theme (`Light` / `Dark`), App Language (independent of the viewer chrome locale), and custom project globals with on-demand variant measurement and live bridge updates.
+- Add multi-select screen size checkboxes (`All`, `Phone`, `iPad`, `Desktop`, with quick `Only` focus) to inspect one viewport, compare two side-by-side, or view all, while automatically revealing destination viewports when following flow links.
+- Add Figma-style explicit trigger/action flow paths with auto-detected `Modal` / `Sheet` surface badges, button-aligned trigger hotspot pins, clickable elevated trigger pills, default `Action flows` filtering, and grouped `Triggers` / `Triggered by` inspector links.
+- Preserve camera pan and zoom across file and config hot reloads, persist camera state in `sessionStorage`, and hot-update `/project.json` in place without resetting drafts or viewport.
+- Replace full-canvas blanking reloads with non-blocking incremental measurement prioritized by active, focused, and visible screens, atomic shadow-DOM swaps, bounded concurrent live iframe reloads, and idle/manual `Apply` deferral during active interaction.
+
 ## 0.16.2
 
 - Show how many screens are on the canvas when page, search or expansion

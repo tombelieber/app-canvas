@@ -63,7 +63,7 @@ try {
   await live.locator("output").filter({ hasText: "actual source interaction" }).waitFor();
   assert.equal(await live.locator("output").innerText(), "actual source interaction");
   const failed = await browser.newPage({ viewport: { width: 1280, height: 760 } });
-  await failed.route("**/dom-html.json*", route => route.fulfill({ status: 503, body: "Unavailable" }));
+  await failed.route(manifest.screens.html.sharedUrl, route => route.fulfill({ status: 503, body: "Unavailable" }));
   await failed.goto(app.address);
   await failed.getByText("預覽未能載入；點選畫面可開啟原 App。", { exact: true }).waitFor();
   await failed.getByRole("button", { name: "▶ 操作 App", exact: true }).click();
