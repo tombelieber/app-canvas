@@ -14,6 +14,16 @@ export function signalGroup(pid: number, signal: NodeJS.Signals | 0, exitCheck: 
   } catch (error) {
     const {code} = error as NodeJS.ErrnoException;
     if (code === 'ESRCH' || (code === 'EPERM' && exitCheck())) return false;
+    // Darwin returns EPERM when signaling a process group whose members/leader are tearing down.
+    if (code === 'EPERM' && process.platform === 'darwin') {
+      try {
+        return process.kill(pid, signal);
+      } catch (inner) {
+        const innerCode = (inner as NodeJS.ErrnoException).code;
+        if (innerCode === 'ESRCH' || (innerCode === 'EPERM' && exitCheck())) return false;
+        throw inner;
+      }
+    }
     throw error;
   }
 }

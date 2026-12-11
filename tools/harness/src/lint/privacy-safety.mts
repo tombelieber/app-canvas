@@ -66,7 +66,7 @@ export function scanPrivacy(root: string, config: HarnessConfig = loadHarnessCon
     const path = checkedPath(root, file);
     const stat = lstatSync(path, {throwIfNoEntry: false});
     if (!stat) continue;
-    if (/^\.env/i.test(basename(file)) || /\.(?:pem|key|sqlite|db|map)$/i.test(file)) {
+    if (/^\.env(?!\.(?:example|sample|template)$)/i.test(basename(file)) || /\.(?:pem|key|sqlite|db|map)$/i.test(file)) {
       violations.push(violation(file, 'Forbidden artifact.'));
       continue;
     }

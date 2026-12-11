@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "generatedAt": "2026-12-11T11:12:38.612Z",
-  "engineHead": "2a93a158fbd3dc19a40f7b0dcdc8e84b42c11542",
+  "version": "1.0.1",
+  "generatedAt": "2026-12-11T11:29:32.481Z",
+  "engineHead": "7af303fc8a37e6e9b757a32b41005d3c16af9275",
   "files": {
     "bin/tom-harness.mts": "3d7e6f7019213ed2d93981af2db47b9c353d58eaa50926b4b65fb06a718e0c46",
     "src/affected.mts": "543c0d2756e68652018e382fbaf63b04ae3b8511d9c73a19afa302a0c8830cdf",
@@ -22,7 +22,7 @@
     "src/lint/mobile-overflow.mts": "2350d3aa5e1a11c1ae5db71e2d6c942ea055099963ae61a9ec5e7a8445c16946",
     "src/lint/module-graph.mts": "7c859253574f2e2d71d7546c76a18797a67f9992513398df6041dfa1a56b66b8",
     "src/lint/module-resolution.mts": "706ae7979d6fd745868b09b667b07eb8ac7a22af48a067fae11b045a7f5b03d2",
-    "src/lint/privacy-safety.mts": "a38ac2dd3245d244ee6e58ead0fce84e150a870b7724b1b7c640c27ff0ab6dde",
+    "src/lint/privacy-safety.mts": "83d8621c6e53ef616e7a1a87d37cab8dac2ec03d6dd9b53c1bdfd21950bd9a01",
     "src/lint/size-ratchet.mts": "0a6be244b1d724f07ce42d7616afa1c9ea8b41857cd496b18d89aa99dd5584b6",
     "src/lint/source-tokens.mts": "ad8f1b989e267046ef3b1c81a206617c7cc4b42d98cb77f37ee3225f1871ca60",
     "src/lint/supply-chain.mts": "1c81da900f7df333e216ce6fc09a07c90e28ab7ab2f7d542d015e462e48dcbdd",
@@ -30,7 +30,7 @@
     "src/lint/types.mts": "692ba6bd5fa94e086ac436548f840b983492d046632ff84be1cbbf5f71c53561",
     "src/paths.mts": "30e1eca5c719aa57774149ef6682b626852b2caff43e170b018c3e272e831048",
     "src/perf.mts": "36d81391e6abe0077041443b63324e8d37dd89bee76de14d295b1a4ca5bff519",
-    "src/process-supervisor.mts": "80e00f979ae04baac432b935f4d75089e7992ac232cec75d5a48a267722b8561",
+    "src/process-supervisor.mts": "376f0900c0e81cb817dc81204e78eebc10bca36ca8684ca81804339810d44fc8",
     "src/project.mts": "261124564d525397e0f87072bb529f2f6b143482714825b0ff8c1b674a44c072",
     "src/receipt.mts": "fc3670a079c6a703b97138f4e47af0564af16cea7934feae93c85a461ae5a2cc",
     "src/release.mts": "33ad29fdd3e72255c461b833e23c057a8362b3d75230d29b3f2d07dd3646ccce",
