@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { verifyChecksums } from "./harness/src/release.mts";
 import { runCommand } from "./run-command.mts";
 
 export const githubRepo = "tombelieber/app-canvas";
@@ -20,7 +20,7 @@ export async function verifyArchive(directory: string) {
   if (!match) throw Error("Invalid SHA256SUMS.");
   const [, sha256, filename] = match;
   const archive = join(directory, filename);
-  assert.equal(createHash("sha256").update(await readFile(archive)).digest("hex"), sha256, "SHA-256 archive verification");
+  verifyChecksums(directory);
   return { sha256, filename, archive };
 }
 

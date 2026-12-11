@@ -1,0 +1,279 @@
+{
+  "sourceRoots": [
+    "bin",
+    "lib",
+    "ui",
+    "scripts",
+    "launch",
+    "services",
+    "tools",
+    "tests"
+  ],
+  "sizeRatchetFile": "tools/size-ratchet.json",
+  "privacy": {
+    "enabled": true,
+    "scanNpmPack": true,
+    "extraDirs": []
+  },
+  "docFreshness": {
+    "enabled": true,
+    "docs": [
+      "AGENTS.md"
+    ],
+    "checkSkills": false
+  },
+  "affectedRoutes": [
+    {
+      "pattern": "ui/{OverviewPlane.jsx,overview-*,ScreenNode.jsx,layout.js}",
+      "checks": [
+        "lint",
+        "node --test 'tests/overview-loader.test.mjs'"
+      ],
+      "shards": [
+        "core-viewer",
+        "import",
+        "dx",
+        "overview"
+      ]
+    },
+    {
+      "pattern": "{ui,lib}/import/**",
+      "checks": [
+        "lint",
+        "node --test 'tests/import-*.test.mjs'"
+      ],
+      "shards": [
+        "import"
+      ]
+    },
+    {
+      "pattern": "{lib/globals.mjs,lib/preview-globals.js,lib/viewports.mjs,ui/GlobalControls.jsx,ui/ViewportFilter.jsx}",
+      "checks": [
+        "lint",
+        "node --test 'tests/{globals,viewports}.test.mjs'"
+      ],
+      "shards": [
+        "dx"
+      ]
+    },
+    {
+      "pattern": "{lib/coverage.mjs,ui/FlowEdge.jsx,ui/camera-storage.js}",
+      "checks": [
+        "lint",
+        "node --test 'tests/{flow-triggers,coverage}.test.mjs'"
+      ],
+      "shards": [
+        "dx",
+        "core-viewer"
+      ]
+    },
+    {
+      "pattern": "ui/{canvas.jsx,canvas.css,WorkbenchChrome.jsx,use*.js}",
+      "checks": [
+        "lint"
+      ],
+      "shards": [
+        "dx",
+        "core-viewer",
+        "review-ref"
+      ]
+    },
+    {
+      "pattern": "{ui/locales/**,launch/**,scripts/build-launch.mjs}",
+      "checks": [
+        "lint",
+        "node --test 'tests/{i18n,launch}.test.mjs'"
+      ],
+      "shards": [
+        "i18n-launch"
+      ]
+    },
+    {
+      "pattern": "services/cloud/**",
+      "checks": [
+        "lint",
+        "node --test 'tests/{cloud,telemetry*}.test.mjs'"
+      ],
+      "shards": [
+        "cloud"
+      ]
+    },
+    {
+      "pattern": "{bin/**,skills/**,.claude-plugin/**,README*.md,AGENT_GUIDE.md,CHANGELOG.md,scripts/package-release.mjs,scripts/privacy-check.mjs}",
+      "checks": [
+        "lint",
+        "node --test 'tests/{cli,install}.test.mjs'"
+      ],
+      "shards": [
+        "onboarding"
+      ]
+    },
+    {
+      "pattern": "{tools/**,.githooks/**,.github/workflows/**,scripts/local-ship.mts,biome.json,harness.config.json,.nvmrc,.npmrc,AGENTS.md,tests/harness.test.mjs}",
+      "checks": [
+        "lint",
+        "node --test 'tests/harness.test.mjs'"
+      ]
+    },
+    {
+      "pattern": ".gitignore",
+      "checks": ["lint"]
+    },
+    {
+      "pattern": "lib/telemetry{,-contract,-http}.mjs",
+      "checks": [
+        "lint",
+        "node --test 'tests/{cloud,*telemetry*}.test.mjs'"
+      ],
+      "shards": [
+        "i18n-launch",
+        "cloud"
+      ]
+    },
+    {
+      "pattern": "tests/dx-improvements.browser.mjs",
+      "checks": [
+        "lint"
+      ],
+      "shards": [
+        "dx"
+      ]
+    },
+    {
+      "pattern": "{tests/import-capture.browser.mjs,tests/import-editor.browser.mjs,tests/import.browser.mjs,tests/import-agent.browser.mjs}",
+      "checks": [
+        "lint"
+      ],
+      "shards": [
+        "import"
+      ]
+    },
+    {
+      "pattern": "{tests/review.browser.mjs,tests/agent-reference.browser.mjs,tests/agent-reference-import.browser.mjs,tests/agent-reference-flow.browser.mjs}",
+      "checks": [
+        "lint"
+      ],
+      "shards": [
+        "review-ref"
+      ]
+    },
+    {
+      "pattern": "{tests/dom-preview.browser.mjs,tests/legacy.browser.mjs,tests/navigation.browser.mjs,tests/height.browser.mjs,tests/journey.browser.mjs,tests/queue.browser.mjs,tests/file.browser.mjs,tests/action-focus.browser.mjs}",
+      "checks": [
+        "lint"
+      ],
+      "shards": [
+        "core-viewer"
+      ]
+    },
+    {
+      "pattern": "{tests/demo.browser.mjs,tests/demo-controls.browser.mjs,tests/native-overview.browser.mjs}",
+      "checks": [
+        "lint"
+      ],
+      "shards": [
+        "demo-live"
+      ]
+    },
+    {
+      "pattern": "{tests/workbench.browser.mjs,tests/tablet.browser.mjs}",
+      "checks": [
+        "lint"
+      ],
+      "shards": [
+        "tablet"
+      ]
+    },
+    {
+      "pattern": "{tests/grouping.browser.mjs,tests/overview-quality.browser.mjs,tests/overview-budget.browser.mjs,tests/readiness.browser.mjs}",
+      "checks": [
+        "lint"
+      ],
+      "shards": [
+        "overview"
+      ]
+    },
+    {
+      "pattern": "{tests/static.browser.mjs,tests/stoolsense-locale.browser.mjs}",
+      "checks": [
+        "lint"
+      ],
+      "shards": [
+        "demo-static"
+      ]
+    },
+    {
+      "pattern": "{tests/i18n.browser.mjs,tests/launch.browser.mjs,tests/telemetry.browser.mjs}",
+      "checks": [
+        "lint"
+      ],
+      "shards": [
+        "i18n-launch"
+      ]
+    },
+    {
+      "pattern": "{tests/onboarding.browser.mjs,tests/population.browser.mjs}",
+      "checks": [
+        "lint"
+      ],
+      "shards": [
+        "onboarding"
+      ]
+    },
+    {
+      "pattern": "tests/waitlist-runtime.mjs",
+      "checks": [
+        "lint"
+      ],
+      "shards": [
+        "cloud"
+      ]
+    }
+  ],
+  "shards": {
+    "dx": [
+      "node tools/run-browser-shards.mts dx test:dx"
+    ],
+    "import": [
+      "node tools/run-browser-shards.mts import test:import"
+    ],
+    "review-ref": [
+      "node tools/run-browser-shards.mts review-ref test:review test:reference"
+    ],
+    "core-viewer": [
+      "node tools/run-browser-shards.mts core-viewer test:dom test:legacy test:navigation test:height test:journeys test:queue test:file test:action-focus"
+    ],
+    "demo-live": [
+      "node tools/run-browser-shards.mts demo-live test:demo test:demo-controls test:native-overview test:native-atlas"
+    ],
+    "tablet": [
+      "node tools/run-browser-shards.mts tablet test:touch test:tablet"
+    ],
+    "overview": [
+      "node tools/run-browser-shards.mts overview test:grouping test:overview-quality test:overview-budget test:readiness"
+    ],
+    "demo-static": [
+      "node tools/run-browser-shards.mts demo-static test:static test:demo-locales"
+    ],
+    "i18n-launch": [
+      "node tools/run-browser-shards.mts i18n-launch test:i18n test:launch test:telemetry"
+    ],
+    "onboarding": [
+      "node tools/run-browser-shards.mts onboarding test:onboarding test:population"
+    ],
+    "cloud": [
+      "node tools/run-browser-shards.mts cloud test:waitlist"
+    ]
+  },
+  "shardConcurrency": 4,
+  "devApps": {
+    "demo": {
+      "cmd": "APP_CANVAS_HOME=\"$TOM_HARNESS_RUN_DIR/storage\" APP_CANVAS_TELEMETRY=0 node bin/agent-canvas.mjs demo --port \"$PORT\" --locale \"${APP_CANVAS_DEMO_LOCALE:-en}\"",
+      "readyPattern": "Agent Canvas: (http://127\\.0\\.0\\.1:\\d+/\\S*)"
+    }
+  },
+  "release": {
+    "installProbe": true
+  },
+  "customLintModule": "tools/custom-lint.mts"
+}

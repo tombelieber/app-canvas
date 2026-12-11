@@ -1,0 +1,6 @@
+{
+  "checkFastSec": 1.5,
+  "typecheckSec": 3,
+  "unitTestsSec": 8,
+  "e2eTotalSec": 45
+}
