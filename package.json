@@ -39,6 +39,7 @@
     "AGENT_GUIDE.md"
   ],
   "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
     "check": "biome check && node tools/harness/bin/tom-harness.mts check",
     "docs:generate": "node scripts/build-launch.mjs --readmes-only",
     "check:locales": "node scripts/build-launch.mjs --check",
@@ -119,6 +120,7 @@
   },
   "homepage": "https://agent-canvas-app.pages.dev/",
   "devDependencies": {
-    "@biomejs/biome": "2.6.10"
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "26.6.11"
   }
 }
