@@ -9,12 +9,19 @@ releases require an upgrade to a revision containing these commands.
 
 ## Project ownership and recovery
 
-Omit `--out` to create a private project under
-`~/.local/share/app-canvas/projects/<name>-<unique-id>`, independent of the current
-checkout. The CLI prints the exact directory and recovery ID. `APP_CANVAS_HOME`
-can explicitly select another **durable, private** library directory; it must be
-absolute and outside Git checkouts. A temporary override creates a temporary
-library: do not use one for work you intend to keep.
+Omit `--out` inside a durable target Git repository or pass `--repo <repository>`
+to create a project under `<target-repo>/ui-review/imports/<slug>-<id>`. With
+`--repo`, relative `--out` paths resolve from the target root and must stay inside
+it. Outside an eligible target, including in the public `@tombelieber/agent-canvas`
+checkout, omitting `--out` uses `~/.local/share/app-canvas/projects` (or
+`APP_CANVAS_HOME/projects`). The CLI prints the exact directory and recovery ID.
+
+`capture-script` defaults to `.artifacts/app-canvas/reader.js` inside the detected
+or selected target. Outside a target, pass `--out <new-reader.js>`.
+
+Recovery checkpoints always live outside Git. `APP_CANVAS_HOME` can select
+another absolute **durable, private** library directory. A temporary override
+creates a temporary library: do not use one for work you intend to keep.
 
 Every accepted capture, image replacement, reference link and **Save** first
 checkpoints the complete project in the library, including immutable documents,

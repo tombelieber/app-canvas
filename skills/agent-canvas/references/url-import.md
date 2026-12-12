@@ -30,12 +30,17 @@ their actual viewport. No mobile capture is implied.
 
 ## Own the project durably
 
-Omit `--out` by default. Use the returned durable project directory under
-`~/.local/share/app-canvas/projects`, outside disposable checkouts. An explicitly
-configured `APP_CANVAS_HOME` must itself be durable and private. Respect a user's
-explicit `--out` without relocation. Repository-owned projects are supported:
-keep all documents/assets/references/metadata in the authorized private team repo
-and use its normal commit/review workflow.
+Omit `--out` inside a durable target Git repository or pass `--repo <repository>`
+to create the project under `<target-repo>/ui-review/imports/<slug>-<id>`. With
+`--repo`, relative `--out` paths resolve from the target root and must stay inside
+it. If no eligible repository is detected, including in the public
+`@tombelieber/agent-canvas` checkout, the default is
+`~/.local/share/app-canvas/projects` (or `APP_CANVAS_HOME/projects`).
+Keep repository-owned projects private and follow the team's normal review workflow.
+
+`capture-script` defaults to `.artifacts/app-canvas/reader.js` inside the
+detected or selected repository. Outside a target, pass `--out <new-reader.js>`.
+Keep the durable private `APP_CANVAS_HOME` recovery library outside Git.
 
 Never introduce `--allow-ephemeral` for an important long-running project merely
 to bypass a rejected path. Explain the temporary/ignored/worktree risk before

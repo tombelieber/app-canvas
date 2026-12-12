@@ -14,9 +14,17 @@ and use its desktop capture/edit/save/reopen contract. URL imports report
 observed scope; the source completeness requirements below remain unchanged for
 repository population. The URL workflow requires v0.13.0 or later: verify the CLI supports
 `import`, `capture-script`, `capture`, `status`, `link` and `open` instead of assuming the published pin has it. Durable URL projects also require
-`projects`, `backup`, `recover` and `--allow-ephemeral`; omit `--out` for the
-independent private library, and preserve explicit repository-owned paths. Never
-place long-running project data in disposable ignored artifacts by default. Agent Canvas + the agent form the URL workflow; prefer the user-authorized browser without moving its session.
+`projects`, `backup`, `recover` and `--allow-ephemeral`. Omit `--out` to use the
+target repository's `ui-review/imports/` or, when no durable target is detected,
+the independent private library. Agent Canvas + the agent form the URL workflow;
+prefer the user-authorized browser without moving its session.
+
+When creating, importing or populating a canvas for a repository, keep all canvas
+artifacts inside that target repository. Put configs, catalogs, fixtures and
+inventories under `ui-review/`, URL projects under `ui-review/imports/`, and
+population checkpoints under `.artifacts/app-canvas/`. Use `--repo` for URL
+imports and `--source-root` for source workflows started from another directory.
+Keep the independent URL recovery library (`APP_CANVAS_HOME`) outside Git.
 
 ## Required completion contract
 

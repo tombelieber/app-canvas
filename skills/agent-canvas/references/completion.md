@@ -9,7 +9,12 @@ A few representative screens are an intermediate result.
 ## Discover before capturing
 
 Run `agent-canvas guide` from the installed package to use matching instructions,
-then `plan --source-root <original-repository> --out <new-ui-inventory.json>`.
+then `plan --source-root <original-repository>`. `plan` and `discover` default
+their inventories to `<source-root>/ui-review/`. Outputs outside the target
+repository require `--allow-ephemeral`. `populate` uses the target repository
+for checkpoints and resolves relative `--config` there when invoked with an
+external source root. The default config is `canvas.config.mjs`, with
+`ui-review/canvas.config.mjs` as the fallback.
 Inspect the whole first-party repository: entry points, imports, navigation,
 controllers, resources, state inputs, permissions, feature flags and content.
 Cross-check the source against runtime navigation and existing stories/tests.

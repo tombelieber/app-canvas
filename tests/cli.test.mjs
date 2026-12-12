@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
-import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, writeFile, rm, readdir, realpath, symlink } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
@@ -12,6 +12,72 @@ const exec = promisify(execFile);
 const cli = fileURLToPath(new URL("../bin/app-canvas.mjs", import.meta.url));
 
 describe("Agent Canvas CLI", { concurrency: true }, () => {
+  for (const [command, filename, version] of [
+    ["plan", "ui-inventory.json", 1],
+    ["discover", "inventory.json", 2],
+  ]) {
+    test(`${command} roots outputs in the external source repository`, async t => {
+      const cwd = await mkdtemp(join(tmpdir(), "canvas-source-cli-"));
+      t.after(() => rm(cwd, { recursive: true, force: true }));
+      const target = join(cwd, "target"), caller = join(cwd, "caller");
+      await mkdir(target);
+      await mkdir(caller);
+      await writeFile(join(target, "App.jsx"), "export const App = () => <main>Original UI</main>");
+      const run = (...args) => exec(process.execPath, [cli, command, "--source-root", target, ...args], { cwd: caller });
+      await run();
+      assert.equal(JSON.parse(await readFile(join(target, "ui-review", filename))).version, version);
+      await run("--out", "custom/worklist.json");
+      assert.equal(JSON.parse(await readFile(join(target, "custom/worklist.json"))).sourceRoot, "..");
+      const outside = join(caller, filename);
+      await assert.rejects(run("--out", outside), /Output path must stay inside the target repository/);
+      await symlink(caller, join(target, "escape"));
+      await assert.rejects(run("--out", join("escape", filename)), /Output path must stay inside the target repository/);
+      await run("--out", outside, "--allow-ephemeral");
+      assert.equal(JSON.parse(await readFile(outside)).version, version);
+    });
+  }
+
+  test("check resolves an external target's config and builds its cache there", async t => {
+    const cwd = await mkdtemp(join(tmpdir(), "canvas-config-cli-"));
+    t.after(() => rm(cwd, { recursive: true, force: true }));
+    const target = join(cwd, "target"), caller = join(cwd, "caller");
+    await mkdir(caller);
+    await mkdir(join(target, "ui-review"), { recursive: true });
+    const config = title => `export default { title: "${title}", groups: [{ id: "app" }], catalog: [{ id: "home", title: "Home", group: "app" }] };`;
+    await writeFile(join(target, "ui-review/canvas.config.mjs"), config("Target"));
+    await writeFile(join(target, "custom.config.mjs"), config("Explicit"));
+    const run = (...args) => exec(process.execPath, [cli, "--check", "--source-root", target, ...args], { cwd: caller });
+    assert.match((await run()).stdout, /PASS: Target/);
+    assert.match((await run("--config", "custom.config.mjs")).stdout, /PASS: Explicit/);
+    await writeFile(join(target, "canvas.config.mjs"), config("Root"));
+    assert.match((await run()).stdout, /PASS: Root/);
+    assert.equal((await readdir(join(target, "node_modules/.cache/app-canvas"))).length, 3);
+    assert.deepEqual(await readdir(caller), []);
+    await assert.rejects(
+      exec(process.execPath, [cli, "export", "--source-root", target, "--out", join(cwd, "export")], { cwd: caller }),
+      /Output path must stay inside the target repository/,
+    );
+  });
+
+  test("capture-script defaults to the selected repository and creates its parent directories", async t => {
+    const cwd = await mkdtemp(join(tmpdir(), "canvas-reader-cli-"));
+    t.after(() => rm(cwd, { recursive: true, force: true }));
+    const target = join(cwd, "target");
+    await mkdir(target);
+    const run = (...args) => exec(process.execPath, [cli, "capture-script", ...args], { cwd });
+    await assert.rejects(run(), /Use capture-script --out/);
+    const { stdout } = await run("--repo", target);
+    const reader = JSON.parse(stdout).script;
+    assert.equal(reader, join(await realpath(target), ".artifacts/app-canvas/reader.js"));
+    assert.ok((await readFile(reader)).length > 0);
+    await assert.rejects(run("--repo", target), /EEXIST/);
+    await assert.rejects(run("--repo", target, "--out", "../escaped.js"), /escapes --repo/);
+    await symlink(cwd, join(target, "escape"));
+    await assert.rejects(run("--repo", target, "--out", "escape/escaped.js"), /escapes --repo/);
+    await run("--out", "nested/reader.js");
+    assert.ok((await readFile(join(cwd, "nested/reader.js"))).length > 0);
+  });
+
   test("the public discovery command leaves a pending worklist and refuses to overwrite it", async t => {
     const root = await mkdtemp(join(tmpdir(), "app-canvas-discover-cli-"));
     t.after(() => rm(root, { recursive: true, force: true }));

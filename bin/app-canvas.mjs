@@ -4,6 +4,7 @@ import { parseArgs } from "node:util";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, relative, resolve } from "node:path";
+import { resolveConfigPath, resolveProjectRoot, resolveTargetOutput } from "../lib/target-repo.mjs";
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
@@ -21,6 +22,7 @@ const { values, positionals } = parseArgs({
     inventory: { type: "string" },
     target: { type: "string" },
     out: { type: "string" },
+    repo: { type: "string" },
     help: { type: "boolean" },
     headless: { type: "boolean" },
     "no-record": { type: "boolean" },
@@ -52,7 +54,7 @@ if (values.version) {
 }
 if (values.help) {
   await new Promise(done => process.stdout.write(
-    "agent-canvas --config <project.config.mjs> [--port <port>] [--verify | --check | --ui-complete | --complete]\nagent-canvas import <URL> [--out <new-private-directory>] [--port <port>] [--headless] [--no-record]\nagent-canvas import <URL> [--out <new-private-directory>] --agent\nagent-canvas capture-script --out <new-reader.js> [--redacted --allow-text <labels.json>]\nagent-canvas capture <directory> --input <snapshot.json> [--label <label>] [--action <observed-action>]\nagent-canvas status <directory>\nagent-canvas link <directory> --from <state-id> --to <state-id> --label <reference-label>\nagent-canvas open <private-project-directory> [--port <port>]\nagent-canvas projects\nagent-canvas recover <recovery-id> [--out <new-directory>]\nagent-canvas backup <directory> --out <new-directory>\nUnsafe output paths require --allow-ephemeral; writes are checkpointed outside Git in APP_CANVAS_HOME.\nagent-canvas plan [--source-root <repository>] --out <new-ui-inventory.json>\nagent-canvas status --inventory <ui-inventory.json>\nagent-canvas populate --config <project.config.mjs> [--source-root <repository>] [--verify]\nagent-canvas guide\nagent-canvas discover [--source-root <repository>] --out <new-inventory.json>\nagent-canvas pending --inventory <inventory.json>\nagent-canvas demo [--locale en|zh-TW] (default: en; bundled demo only)\nagent-canvas export [--config <config>] [--review-only] --out <new-directory>\nagent-canvas export --project <captured-project-directory> --review-only --out <new-directory>\nagent-canvas browsers\nagent-canvas install --target codex|claude|both\nagent-canvas telemetry on|off|status|dogfood|unknown",
+    "agent-canvas --config <project.config.mjs> [--port <port>] [--verify | --check | --ui-complete | --complete]\nagent-canvas import <URL> [--repo <repository>] [--out <new-private-directory>] [--port <port>] [--headless] [--no-record]\nagent-canvas import <URL> [--repo <repository>] [--out <new-private-directory>] --agent\nagent-canvas capture-script [--repo <repository>] [--out <new-reader.js>] [--redacted --allow-text <labels.json>]\nagent-canvas capture <directory> --input <snapshot.json> [--label <label>] [--action <observed-action>]\nagent-canvas status <directory>\nagent-canvas link <directory> --from <state-id> --to <state-id> --label <reference-label>\nagent-canvas open <private-project-directory> [--port <port>]\nagent-canvas projects\nagent-canvas recover <recovery-id> [--out <new-directory>]\nagent-canvas backup <directory> --out <new-directory>\nRepository inventories and URL projects default to ui-review/; capture readers default to .artifacts/app-canvas/.\nUnsafe output paths require --allow-ephemeral; writes are checkpointed outside Git in APP_CANVAS_HOME.\nagent-canvas plan [--source-root <repository>] [--out <new-ui-inventory.json>]\nagent-canvas status --inventory <ui-inventory.json>\nagent-canvas populate [--config <project.config.mjs>] [--source-root <repository>] [--verify]\nagent-canvas guide\nagent-canvas discover [--source-root <repository>] [--out <new-inventory.json>]\nagent-canvas pending --inventory <inventory.json>\nagent-canvas demo [--locale en|zh-TW] (default: en; bundled demo only)\nagent-canvas export [--config <config>] [--review-only] --out <new-directory>\nagent-canvas export --project <captured-project-directory> --review-only --out <new-directory>\nagent-canvas browsers\nagent-canvas install --target codex|claude|both\nagent-canvas telemetry on|off|status|dogfood|unknown",
     done,
   ));
   process.exit(0);
@@ -112,8 +114,10 @@ try {
   if (["discover", "pending"].includes(positionals[0])) {
     const { discoverSources } = await import("../lib/inventory.mjs");
     if (positionals[0] === "discover") {
-      if (!values.out) throw Error("discover requires --out <new-inventory.json>");
-      const output = resolve(values.out), sourceRoot = resolve(values["source-root"] || ".");
+      const { output, sourceRoot } = await resolveTargetOutput({
+        sourceRoot: values["source-root"], out: values.out,
+        defaultRelative: "ui-review/inventory.json", allowEphemeral: values["allow-ephemeral"],
+      });
       await mkdir(dirname(output), { recursive: true });
       const discovery = await discoverSources(sourceRoot, { exclude: [relative(sourceRoot, output)] });
       await writeFile(output, JSON.stringify({ ...discovery, sourceRoot: relative(dirname(output), sourceRoot) || ".", items: [], reviews: [] }, null, 2) + "\n", { flag: "wx" });
@@ -140,17 +144,23 @@ try {
     process.exit(0);
   }
   if (values["review-only"] && !exporting) throw Error("--review-only requires export");
+  const demo = positionals[0] === "demo";
+  const sourceRoot = values["source-root"];
+  const projectRoot = await resolveProjectRoot({ sourceRoot });
+  const configPath = demo
+    ? demoLocale === "en" ? "examples/stoolsense/canvas.en.config.mjs" : "examples/stoolsense/canvas.config.mjs"
+    : await resolveConfigPath(values.config, projectRoot);
   if (values.check) {
     const { loadProject } = await import("../lib/config.mjs");
-    const project = await loadProject(
-      values.config || "canvas.config.mjs",
-      process.cwd(),
-    );
+    const project = await loadProject(configPath, projectRoot);
     console.log(
       `PASS: ${project.title}, ${project.catalog.length} registered cases; ${project.uiCoverageReport ? `${project.uiCoverageReport.screens} pages / ${project.uiCoverageReport.states} UI states reconciled (runtime evidence not yet verified)` : project.sourceCoverageReport ? `${project.sourceCoverageReport.items} source inventory items mapped` : "no source inventory configured (catalog/route checks only)"}`,
     );
     process.exit(0);
   }
+  const exportOutput = exporting ? (await resolveTargetOutput({
+    sourceRoot, out: values.out, allowEphemeral: values["allow-ephemeral"],
+  })).output : undefined;
   let completeProject;
   let population, uiProof;
   const uiComplete = values['ui-complete'] || positionals[0] === 'populate';
@@ -161,10 +171,10 @@ try {
     const controller = new AbortController();
     const interrupt = () => controller.abort();
     for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, interrupt);
-    try { population = await populateProject(await loadProject(values.config || 'canvas.config.mjs', process.cwd(), { prepare: true }), process.cwd(), { signal: controller.signal, async finalize() {
-      completeProject = await loadProject(values.config || 'canvas.config.mjs', process.cwd(), { uiComplete: true });
-      if (await realpath(completeProject.uiCoverageReport.sourceRoot) !== await realpath(resolve(values['source-root'] || '.'))) throw Error('UI discovery root does not match the requested original application repository');
-      app = await startCanvas({ root: process.cwd(), config: completeProject, configPath: values.config || 'canvas.config.mjs', port: values.port ? Number(values.port) : 0, watchFiles: false });
+    try { population = await populateProject(await loadProject(configPath, projectRoot, { prepare: true }), projectRoot, { signal: controller.signal, async finalize() {
+      completeProject = await loadProject(configPath, projectRoot, { uiComplete: true });
+      if (await realpath(completeProject.uiCoverageReport.sourceRoot) !== await realpath(resolve(sourceRoot || '.'))) throw Error('UI discovery root does not match the requested original application repository');
+      app = await startCanvas({ root: projectRoot, config: completeProject, configPath, port: values.port ? Number(values.port) : 0, watchFiles: false });
       uiProof = await app.verify({ uiComplete: true });
       const report = uiProof.uiDelivery;
       return { digest: report.digest, screens: report.screens, states: report.states, cases: report.cases, transitions: report.transitions, sourceAudit: report.audit };
@@ -173,28 +183,25 @@ try {
   }
   if (uiComplete && !population) {
     const { loadProject } = await import('../lib/config.mjs');
-    completeProject = await loadProject(values.config || 'canvas.config.mjs', process.cwd(), { uiComplete: true });
-    if (await realpath(completeProject.uiCoverageReport.sourceRoot) !== await realpath(resolve(values['source-root'] || '.'))) throw Error('UI discovery root does not match the requested application repository; use --source-root for the original repository');
+    completeProject = await loadProject(configPath, projectRoot, { uiComplete: true });
+    if (await realpath(completeProject.uiCoverageReport.sourceRoot) !== await realpath(resolve(sourceRoot || '.'))) throw Error('UI discovery root does not match the requested application repository; use --source-root for the original repository');
   }
   if (values.complete) {
     const { loadProject } = await import("../lib/config.mjs");
-    completeProject = await loadProject(values.config || "canvas.config.mjs", process.cwd(), { complete: true });
-    if (await realpath(completeProject.sourceCoverageReport.sourceRoot) !== await realpath(resolve(values["source-root"] || "."))) throw Error("Source discovery root does not match the requested application repository; use --source-root for the original repository");
+    completeProject = await loadProject(configPath, projectRoot, { complete: true });
+    if (await realpath(completeProject.sourceCoverageReport.sourceRoot) !== await realpath(resolve(sourceRoot || "."))) throw Error("Source discovery root does not match the requested application repository; use --source-root for the original repository");
     if (typeof completeProject.verify !== "function") throw Error("Complete validation requires a project verify hook with source-linked runtime evidence");
   }
   const { startCanvas, packageRoot } = await import("../lib/server.mjs");
   app ||= await startCanvas({
     telemetry,
     config: completeProject,
-    root: positionals[0] === "demo" ? packageRoot : process.cwd(),
-    configPath:
-      positionals[0] === "demo"
-        ? demoLocale === "en" ? "examples/stoolsense/canvas.en.config.mjs" : "examples/stoolsense/canvas.config.mjs"
-        : values.config || "canvas.config.mjs",
+    root: demo ? packageRoot : projectRoot,
+    configPath,
     port: values.port ? Number(values.port) : exporting ? 0 : undefined,
     watchFiles: !values.verify && !values.complete && !values['ui-complete'] && !exporting,
   });
-  const viewerUrl = positionals[0] === "demo" ? new URL(app.address) : null;
+  const viewerUrl = demo ? new URL(app.address) : null;
   if (viewerUrl) viewerUrl.searchParams.set("lang", demoLocale);
   console.log(`Agent Canvas: ${viewerUrl?.href || app.address}`);
   for (const signal of ["SIGINT", "SIGTERM"])
@@ -203,7 +210,7 @@ try {
       process.exit(0);
     });
   if (exporting) {
-    const result = await app.exportStatic({ outDir: values.out, reviewOnly: !!values["review-only"] });
+    const result = await app.exportStatic({ outDir: exportOutput, reviewOnly: !!values["review-only"] });
     console.log(`Exported ${result.total} ${values["review-only"] ? "review snapshots" : "screens and interactive previews"} to ${result.directory}`);
     await app.close();
   } else if (values.verify || values.complete || uiComplete) {

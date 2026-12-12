@@ -9,9 +9,17 @@ arbitrary application's states or call a model by itself.
 ## Independent worklist
 
 ```sh
-agent-canvas plan --source-root /path/to/app --out ui-review/ui-inventory.json
-agent-canvas status --inventory ui-review/ui-inventory.json
+agent-canvas plan --source-root /path/to/app
+agent-canvas status --inventory /path/to/app/ui-review/ui-inventory.json
 ```
+
+`plan` and `discover` default to `ui-review/ui-inventory.json` and
+`ui-review/inventory.json` under the source root. For an external
+`--source-root`, relative `--out` and `--config` paths resolve from that target.
+Output paths outside the repository require `--allow-ephemeral`.
+`populate` runs in the target repository and keeps its checkpoints under
+`.artifacts/app-canvas/`. Without `--config`, the CLI checks
+`canvas.config.mjs` first, then `ui-review/canvas.config.mjs`.
 
 `plan` refuses to overwrite work. It fingerprints the whole original repository
 and emits UI inspection anchors without source literals. Inspect all files,

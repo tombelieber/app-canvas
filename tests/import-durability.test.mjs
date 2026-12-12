@@ -1,15 +1,15 @@
 import "./fixtures/import-storage.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, writeFile, readdir, rm, cp, lstat, symlink } from "node:fs/promises";
-import { join } from "node:path";
+import { mkdtemp, mkdir, readFile, writeFile, readdir, rm, cp, lstat, realpath, symlink } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { createStore } from "../lib/import/store.mjs";
-import { locationRisks } from "../lib/import/location.mjs";
+import { detectTargetRepo, locationRisks } from "../lib/import/location.mjs";
 import { listProjects, recoverProject } from "../lib/import/recovery.mjs";
 import { backupProject } from "../lib/import/agent.mjs";
 import { captureFixture } from "./fixtures/import-model.mjs";
@@ -39,6 +39,49 @@ async function tree(path) {
   }
   return files;
 }
+const cli = fileURLToPath(new URL("../bin/app-canvas.mjs", import.meta.url));
+const importArgs = [cli, "import", "https://example.test/product", "--agent"];
+
+test("repository-first import creates a project and checkpoints it outside Git", async t => {
+  const repo = await realpath(await mkdtemp(fileURLToPath(new URL("./canvas-target-", import.meta.url))));
+  t.after(() => rm(repo, { recursive: true, force: true }));
+  await exec("git", ["init", repo]);
+  const nested = join(repo, "src");
+  await mkdir(nested);
+  const outside = await fixture(t);
+  const start = async (cwd, ...args) => JSON.parse((await exec(process.execPath, [...importArgs, ...args], { cwd })).stdout);
+  assert.equal(await detectTargetRepo(join(nested, "not-yet-created")), repo);
+  for (const result of [await start(nested), await start(outside, "--repo", nested)]) {
+    assert.equal(dirname(result.directory), join(repo, "ui-review/imports"));
+    assert.match(result.directory, /example\.test-[a-f0-9]{8}$/);
+    assert.equal(result.storage.recoveryDirectory, process.env.APP_CANVAS_HOME);
+    assert.ok((await listProjects()).projects.some(project => project.recoveryId === result.storage.recoveryId));
+  }
+  const custom = await start(outside, "--repo", repo, "--out", "ui-review/custom");
+  assert.equal(custom.directory, join(repo, "ui-review/custom"));
+  await assert.rejects(start(outside, "--repo", repo, "--out", "../escaped", "--allow-ephemeral"), /escapes --repo/);
+  await symlink(outside, join(repo, "escape"));
+  await assert.rejects(start(outside, "--repo", repo, "--out", "escape/capture"), /escapes --repo/);
+  const reader = JSON.parse((await exec(process.execPath, [cli, "capture-script"], { cwd: nested })).stdout);
+  assert.equal(reader.script, join(repo, ".artifacts/app-canvas/reader.js"));
+  assert.ok((await readFile(reader.script)).length > 0);
+  await writeFile(join(repo, ".gitignore"), "ui-review/imports/\n");
+  assert.ok((await start(nested)).directory.startsWith(join(process.env.APP_CANVAS_HOME, "projects") + "/"));
+  await assert.rejects(start(outside, "--repo", repo), /Git-ignored project/);
+});
+
+test("repository-first import falls back outside Git and in the tool checkout", async t => {
+  const outside = await fixture(t);
+  const toolRoot = fileURLToPath(new URL("../", import.meta.url));
+  const temporary = join(outside, "temporary-repo");
+  await exec("git", ["init", temporary]);
+  for (const cwd of [outside, toolRoot, temporary]) {
+    const result = JSON.parse((await exec(process.execPath, importArgs, { cwd })).stdout);
+    assert.ok(result.directory.startsWith(join(process.env.APP_CANVAS_HOME, "projects") + "/"));
+  }
+  await assert.rejects(exec(process.execPath, [...importArgs, "--repo", toolRoot], { cwd: outside }), /tool checkout/);
+});
+
 test("capture/edit/save survives actual linked worktree removal with every document, asset, reference and redo operation", async t => {
   const root = await fixture(t), { repo, worktree } = await repository(root), directory = join(worktree, ".artifacts", "targets", "reference");
   const risks = await locationRisks(directory);

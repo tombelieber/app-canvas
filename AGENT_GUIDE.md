@@ -20,10 +20,19 @@ For a website URL and editable captured landscape, follow the separate
 authorized browser or a dedicated capture browser. Resolve the accessible
 worklist, review fidelity, edit, Save and verify a fresh offline reopen. Keep
 app-specific captures and trials private. Require the durable-storage commands
-`projects`, `backup`, `recover` and `--allow-ephemeral`; omit `--out` to use the
-independent private library, preserve explicit repository-owned paths, and verify
-a portable backup before handover. Imports report observed scope and
-cannot pass the source completeness gates below.
+`projects`, `backup`, `recover` and `--allow-ephemeral`. Omit `--out` to use
+`ui-review/imports/` in the detected target or pass `--repo <repository>` to
+select it explicitly. Without an eligible target the project defaults to the
+private library. Keep recovery storage outside Git and verify a portable backup
+before handover. Imports report observed scope and cannot pass the source
+completeness gates below.
+
+For source workflows, `plan` and `discover` write their default inventories under
+`<source-root>/ui-review/`. Outputs outside the target repository require
+`--allow-ephemeral`. When called with an external `--source-root`, `populate`
+keeps its runtime artifacts in the target and resolves relative `--config` from
+that root. The default config search checks `canvas.config.mjs`, then
+`ui-review/canvas.config.mjs`.
 
 ## The outcome
 
